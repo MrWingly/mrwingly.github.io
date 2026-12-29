@@ -303,10 +303,13 @@
   .cs-text.credits p + p { margin-top: .3rem; }
 
   /* Work page cards */
-  .work { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; max-width: 1640px; margin: 2rem auto 0; }
-  .card { grid-column: span 2; position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
+  .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; max-width: 1640px; margin: 2rem auto 0; }
+  .card { grid-column: span 4; position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
   .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-  .card:nth-child(-n+2) { grid-column: span 3; }
+  .card:nth-child(-n+2) { grid-column: span 6; }
+  /* 9 cards: two big, a row of three, a row of four (on small laptops the last one sits centered) */
+  @media (min-width: 1201px) { .card:nth-child(n+6) { grid-column: span 3; } }
+  @media (min-width: 1001px) and (max-width: 1200px) { .card:nth-child(9) { grid-column: 5 / span 4; } }
   @media (min-width: 1001px) { .card { width: 100%; min-height: 100%; } }
   .card:nth-child(n+3) .label b { font-size: clamp(1.05rem, 1.35vw, 1.4rem); }
   .card.fit { background: #0d0d0d; }
@@ -326,6 +329,17 @@
   main > h1 + .cs-links { margin-top: 0; }
   .cs-links + .cs-text { margin-top: 0; }
   .cs-row[style="--n:1"] { max-width: 1050px; }
+  .slider { background: #000; border-radius: 8px; overflow: hidden; }
+  .stage { position: relative; aspect-ratio: 1211 / 733; }
+  .pane { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .25s ease; }
+  .pane.on { visibility: visible; opacity: 1; }
+  .cs-row .pane img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: .5rem; background: var(--card); }
+  .arrow { all: unset; cursor: pointer; width: 44px; height: 40px; border-radius: 5px; background: #111; display: grid; place-items: center; }
+  .arrow:hover { background: var(--accent); }
+  .arrow:focus-visible { outline: 2px solid #fff; }
+  .cs-row .arrow img { width: 18px; height: 18px; border-radius: 0; }
+  .tag { color: #fff; font-size: .95rem; font-weight: 700; }
   .clip { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
   .cs-text a { text-decoration: underline; }
   .cs-text a:hover { color: var(--accent); }
@@ -422,7 +436,8 @@ const SITE = {
       { title: "SPIDER-SKATE", text: "Character animation", link: "#spider-skate", image: "images/spider-skate-thumb.jpg" },
       { title: "HULK-SMASH", text: "Animation, look-dev, lighting", link: "#hulk-smash", image: "images/hulk-smash-thumb.jpg" },
       { title: "TMNT PIZZA CHASE", text: "Animation, look-dev, lighting", link: "#tmnt-pizza-chase", image: "images/tmnt-pizza-chase-thumb.jpg" },
-      { title: "CAT CUP", text: "Creature animation, look-dev, lighting", link: "#cat-cup", image: "images/cat-cup-thumb.jpg" }
+      { title: "CUPPY CAT", text: "Creature animation, look-dev, lighting", link: "#cuppy-cat", image: "images/cuppy-cat-thumb.jpg" },
+      { title: "24 HOUR CHALLENGE", text: "Group film made in under 24 hours", link: "#24-hour-challenge", image: "images/24-hour-challenge-thumb.jpg" }
     ]
   },
   "low-taper-fade": {
@@ -447,9 +462,18 @@ const SITE = {
       { row: [ { youtube: "na7hNBtSUQs", title: "Us Five Forever trailer", below: "Trailer" },
                { youtube: "bEy54wN6NjA", title: "Us Five Forever gameplay", below: "Gameplay", smallThumb: true } ] },
       { heading: "CHARACTERS", plain: true },
-      { row: [ { img: "images/us-five-forever-frat-boy-1-concept.jpg", alt: "Concept art of Frat Boy #1", below: "Frat Boy #1", credit: "Concept art: potatolyart & jonas_art_jonart" },
-               { img: "images/us-five-forever-gamers-concept.jpg", alt: "Concept art of two gamers on a couch, one in a dinosaur suit and one in a shark suit", below: "Gamer #2 (shark)", credit: "Concept art: forestwongart & jonas_art_jonart" },
-               { img: "images/us-five-forever-sorority-girl-1-concept.jpg", alt: "Concept art of Sorority Girl #1", below: "Sorority Girl #1", credit: "Concept art: jonas_art_jonart" } ] },
+      { row: [ { below: "Frat Boy #1", credit: "Concept art: potatolyart & jonas_art_jonart", slides: [
+                 { img: "images/us-five-forever-frat-boy-1-model.png", label: "Model", alt: "3D model of Frat Boy #1, front, side and back" },
+                 { img: "images/us-five-forever-frat-boy-1-wireframe.png", label: "Wireframe", alt: "Wireframe of Frat Boy #1, front, side and back" },
+                 { img: "images/us-five-forever-frat-boy-1-concept.jpg", label: "Concept art", alt: "Concept art of Frat Boy #1" } ] },
+               { below: "Gamer #2 (shark)", credit: "Concept art: forestwongart & jonas_art_jonart", slides: [
+                 { img: "images/us-five-forever-gamer-2-model.png", label: "Model", alt: "3D model of Gamer #2, front, side and back" },
+                 { img: "images/us-five-forever-gamer-2-wireframe.png", label: "Wireframe", alt: "Wireframe of Gamer #2, front, side and back" },
+                 { img: "images/us-five-forever-gamers-concept.jpg", label: "Concept art", alt: "Concept art of two gamers on a couch, one in a dinosaur suit and one in a shark suit" } ] },
+               { below: "Sorority Girl #1", credit: "Concept art: jonas_art_jonart", slides: [
+                 { img: "images/us-five-forever-sorority-girl-1-model.png", label: "Model", alt: "3D model of Sorority Girl #1, front, side and back" },
+                 { img: "images/us-five-forever-sorority-girl-1-wireframe.png", label: "Wireframe", alt: "Wireframe of Sorority Girl #1, front, side and back" },
+                 { img: "images/us-five-forever-sorority-girl-1-concept.jpg", label: "Concept art", alt: "Concept art of Sorority Girl #1" } ] } ] },
       { text: [ "Role: Character modeling.", "Studio: Sunday Studios." ], credits: true }
     ]
   },
@@ -470,7 +494,7 @@ const SITE = {
         "Spider-Man skates the rooftops, ditches the board and swings off through New York.",
         "I animated the piece. Sana Kakamanu modeled the environment, and we worked together on the look development and rendering." ], sub: true },
       { row: [ { video: "videos/spider-skate.mp4", poster: "images/spider-skate-thumb.jpg", title: "SPIDER-SKATE" } ] },
-      { text: [ "Animation: Matthew Leung.", "Environment modeling: Sana Kakamanu.", "Look-dev and rendering: Matthew Leung and Sana Kakamanu.", { text: "Rig by Sahil Banik.", url: "https://sahilanims.gumroad.com/" } ], credits: true }
+      { text: [ "Animation: Matthew Leung.", "Environment modeling: Sana Kakamanu.", "Look-dev and rendering: Matthew Leung and Sana Kakamanu.", "Rig by Sahil Banik." ], credits: true }
     ]
   },
   "hulk-smash": {
@@ -480,7 +504,7 @@ const SITE = {
         "Hulk versus helicopters: a street-level charge, one huge leap and a comic book finish.",
         "I handled the animation, look development and lighting, pushing for heavy, powerful movement and a gritty comic book mood." ], sub: true },
       { row: [ { video: "videos/hulk-smash.mp4", poster: "images/hulk-smash-thumb.jpg", title: "HULK-SMASH" } ] },
-      { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Hulk rig by Firelight." ], credits: true }
+      { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Hulk rig by Firelight Animation Studio." ], credits: true }
     ]
   },
   "tmnt-pizza-chase": {
@@ -493,14 +517,24 @@ const SITE = {
       { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Turtle rigs by Kiel Figgins." ], credits: true }
     ]
   },
-  "cat-cup": {
-    title: "CAT CUP",
+  "cuppy-cat": {
+    title: "CUPPY CAT",
     blocks: [
       { text: [
         "A cat, a cup and a kitchen counter. You already know how this ends.",
         "I handled the animation, look development and lighting, using bold color to match the cat's mischievous personality." ], sub: true },
-      { row: [ { video: "videos/cat-cup.mp4", poster: "images/cat-cup-thumb.jpg", title: "CAT CUP" } ] },
+      { row: [ { video: "videos/cuppy-cat.mp4", poster: "images/cuppy-cat-thumb.jpg", title: "CUPPY CAT" } ] },
       { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Cat rig by Agora." ], credits: true }
+    ]
+  },
+  "24-hour-challenge": {
+    title: "24 HOUR CHALLENGE",
+    blocks: [
+      { text: [
+        "Two players, one card game, and a lot of dirty looks. Our team of five made this film from scratch in under 24 hours for a 2025 animation challenge.",
+        "I modeled, rigged and textured the player in the red hoodie, textured the environment, and handled the compositing." ], sub: true },
+      { row: [ { video: "videos/24-hour-challenge.mp4", poster: "images/24-hour-challenge-thumb.jpg", title: "24 Hour Challenge" } ] },
+      { text: [ "Team: Matthew Leung, Vinh Vo, Zhiqi Liu, Ellesting Zhu, and Hershey Arun." ], credits: true }
     ]
   },
   "lg-wonderbox": {
@@ -509,6 +543,7 @@ const SITE = {
     //   text: paragraphs | row: side-by-side items | one: single wide image | heading: big title
     //   items can be { img }, { video, poster, title } for a file in the videos folder, or { youtube, title, above, below } (above/below = captions)
     //   links: buttons, each with a label and url
+    //   { slides: [ { img, label, alt }, ... ], below, credit } makes an image slider with arrows
     blocks: [
       { links: [ { label: "Read Article", url: "https://www.nwf.org/Home/Latest-News/Press-Releases/2025/7-23-2025-3D-Digital-Art-Contest-Winners-Showcase" },
                  { label: "Watch Video", url: "https://www.youtube.com/watch?v=fNtPjA2yJGU" } ] },
@@ -591,6 +626,13 @@ function projectPage(key) {
     ? `<figure><video class="clip" controls playsinline preload="metadata" src="${esc(it.video)}" poster="${esc(it.poster)}" aria-label="${esc(it.title)}"></video></figure>`
     : it.youtube
     ? `<figure>${it.above ? `<figcaption>${esc(it.above)}</figcaption>` : ""}${ytBox(it.youtube, it.title, it.smallThumb)}${it.below ? `<div class="under">${esc(it.below)}</div>` : ""}</figure>`
+    : it.slides
+    ? `<figure><div class="slider" role="group" aria-label="${esc(it.below)} images"><div class="stage">${it.slides.map((x, i) =>
+        `<a class="pane${i ? "" : " on"}" href="${esc(x.img)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(x.img)}" alt="${esc(x.alt)}"></a>`).join("")}</div>
+        <div class="bar"><button class="arrow prev" type="button" aria-label="Previous image"><img src="images/arrow-left.svg" alt=""></button>
+        <span class="tag" aria-live="polite">${esc(it.slides[0].label)} 1/${it.slides.length}</span>
+        <button class="arrow next" type="button" aria-label="Next image"><img src="images/arrow-right.svg" alt=""></button></div></div>
+        <div class="under">${esc(it.below)}${it.credit ? `<small>${esc(it.credit)}</small>` : ""}</div></figure>`
     : it.below
     ? `<figure><img src="${it.img}" alt="${esc(it.alt || "")}" loading="lazy"><div class="under">${esc(it.below)}${it.credit ? `<small>${esc(it.credit)}</small>` : ""}</div></figure>`
     : `<img src="${it.img}" alt="${esc(it.alt || "")}" loading="lazy">`;
@@ -602,6 +644,20 @@ function projectPage(key) {
     b.row     ? `<div class="cs-row${b.row.some(i => i.above) ? " end" : ""}" style="--n:${b.row.length}${b.cols ? `;--cols:${b.cols}` : ""}">${b.row.map(item).join("")}</div>` : "";
   return `<h1>${w.title}</h1>${w.blocks.map(block).join("")}<a class="back" href="#work">← BACK TO WORK</a>`;
 }
+
+/* Image sliders: the arrows step through the pictures and loop around */
+view.addEventListener("click", e => {
+  const arrow = e.target.closest(".slider .arrow");
+  if (!arrow) return;
+  const box = arrow.closest(".slider"), panes = [...box.querySelectorAll(".pane")];
+  const from = panes.findIndex(x => x.classList.contains("on"));
+  const to = (from + (arrow.classList.contains("next") ? 1 : panes.length - 1)) % panes.length;
+  panes[from].classList.remove("on");
+  panes[to].classList.add("on");
+  const row = SITE[document.body.dataset.page].blocks.flatMap(b => b.row || []).filter(i => i.slides);
+  const item = row[[...view.querySelectorAll(".slider")].indexOf(box)];
+  box.querySelector(".tag").textContent = `${item.slides[to].label} ${to + 1}/${panes.length}`;
+});
 
 /* Click-to-play: swaps the thumbnail for the YouTube player, right on the page.
    Note: YouTube only plays embeds on a real website (e.g. mrwingly.com), not on a file opened from your computer. */
@@ -629,6 +685,7 @@ Object.keys(SITE).filter(k => SITE[k].blocks).forEach(k => routes[k] = () => pro
 
 function render() {
   let [key, part] = (location.hash || "#reels").slice(1).split("/");
+  if (key === "cat-cup") key = "cuppy-cat";
   if (key === "press") key = "work";   // old links to the Press page still work
   const route = routes[key] ? key : "reels";
   document.body.dataset.page = route;
