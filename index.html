@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #141414;
@@ -140,10 +140,6 @@
   .back { display: inline-block; margin-top: clamp(3rem, 6vw, 5rem); font-family: var(--nav); font-weight: 700; letter-spacing: .1em; color: var(--muted); }
   .back:hover { color: var(--white); }
 
-  .about { display: grid; grid-template-columns: minmax(0, 537px) minmax(0, 1fr); gap: 2.75rem; max-width: 1560px; margin: 0 auto; align-items: start; }
-  .about img { width: 100%; height: auto; display: block; }
-  .about .prose p { font-size: clamp(1.1rem, 1.45vw, 1.75rem); font-weight: 600; line-height: 1.33; }
-  .about .prose p + p { margin-top: 2.3rem; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -161,12 +157,10 @@
     .brand, nav { justify-self: center; padding-top: 0; }
     .brand { order: -1; }
     nav { gap: 1.4rem; flex-wrap: wrap; justify-content: center; }
-    .about, .cs-row, .reels { grid-template-columns: 1fr; }
+    .cs-row, .reels { grid-template-columns: 1fr; }
     .reels { width: 100%; margin: 2rem 0 0; transform: none; }
     .reel-col { padding: 2.5rem 0; }
     .reel-col + .reel-col { border-left: 0; border-top: 4px solid var(--cream); }
-    .about img { max-width: 537px; margin: 0 auto; }
-    .about .prose p + p { margin-top: 1.4rem; }
     footer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     footer .socials { justify-content: center; }
     footer .big:last-child { justify-self: center; }
@@ -242,10 +236,7 @@
     font-family: var(--display); font-weight: 400; text-transform: uppercase;
   }
   .box-btn:hover { background: var(--accent); color: var(--dark); }
-  .about img, .cs-row img, .cs-one img, .cs-row .video { border-radius: 8px; }
-  .about img { clip-path: polygon(48px 0, 100% 0, 100% 100%, 0 100%, 0 48px); }
-  .about .prose p { font-weight: 500; }
-  .about .prose a { color: var(--accent); }
+  .cs-row img, .cs-one img, .cs-row .video { border-radius: 8px; }
   .back { font-family: var(--display); font-weight: 400; color: var(--accent); }
   footer .socials a { width: 56px; height: 56px; }
 
@@ -310,6 +301,36 @@
     nav { gap: .8rem; flex-wrap: nowrap; }
     nav a { font-size: .85rem; }
     nav a[data-route="about"], nav a[data-route="about"][aria-current="page"] { padding: .55rem .9rem; }
+  }
+
+  /* About page: photo collage with handwritten notes, then the text */
+  .collage { position: relative; max-width: 1200px; aspect-ratio: 1200 / 680; margin: clamp(1.5rem, 3vw, 3rem) auto 0; }
+  .snap { position: absolute; margin: 0; }
+  .snap > img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+  .snap figcaption { position: absolute; white-space: nowrap; font: 400 clamp(1.2rem, 2.05cqw, 2rem)/1 "Gochi Hand", "Comic Sans MS", cursive; color: #fff; }
+  .snap figcaption img { position: absolute; width: 58px; }
+  .snap.me { left: 31.5%; top: 8%; width: 38%; z-index: 2; }
+  .snap.climb { left: 1%; top: 1%; width: 22.5%; rotate: -5deg; }
+  .snap.pets { left: 11.5%; top: 46%; width: 22%; rotate: 4deg; z-index: 3; }
+  .snap.bike { left: 71.5%; top: 24%; width: 25%; rotate: 4deg; z-index: 1; }
+  .me figcaption { left: 86%; top: -11%; } .me figcaption img { left: -70px; top: 4px; }
+  .climb figcaption { left: 106%; top: 6%; rotate: 5deg; } .climb figcaption img { left: 0; top: 36px; }
+  .pets figcaption { right: 104%; top: 62%; rotate: -4deg; } .pets figcaption img { right: 0; top: -52px; transform: scale(-1, 1) rotate(-30deg); }
+  .bike figcaption { left: 42%; top: -19%; rotate: -4deg; } .bike figcaption img { left: -66px; top: 14px; transform: rotate(-20deg); }
+  .about-text { max-width: 1040px; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; font-size: clamp(1.05rem, 1.3vw, 1.35rem); font-weight: 500; line-height: 1.5; }
+  .about-text > p + p { margin-top: 1.2rem; }
+  .about-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2.2rem 0; }
+  .about-cols section { background: var(--card); border-radius: 8px; padding: 1.4rem 1.6rem; }
+  .about-cols h2 { font-family: inherit; font-size: 1.1em; font-weight: 700; text-transform: none; color: #fff; margin-bottom: .7rem; }
+  .about-cols ul { list-style: none; } .about-cols li { display: flex; gap: .7rem; } .about-cols li + li { margin-top: .45rem; }
+  .about-text a { color: var(--accent); }
+  @media (max-width: 1000px) {
+    .collage { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; max-width: 640px; }
+    .snap, .snap.me, .snap.climb, .snap.pets, .snap.bike { position: static; width: auto; rotate: none; }
+    .snap.me { grid-column: 1 / -1; } .snap.bike { grid-column: 1 / -1; width: 62%; justify-self: center; }
+    .snap.climb > img, .snap.pets > img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .snap figcaption { position: static; rotate: none; text-align: center; margin-top: .6rem; font-size: 1.5rem; } .snap figcaption img { display: none; }
+    .about-cols { grid-template-columns: minmax(0, 1fr); }
   }
 
   /* Work page cards */
@@ -666,12 +687,27 @@ const SITE = {
   },
   about: {
     title: "ABOUT ME",
-    photo: "images/about.jpg",
     paragraphs: [
       "Hello, I'm Matt! I'm a 3D animator who loves creative storytelling and creating pieces that leave people inspired. I'm located in New York, and am in the class of 2027 at SVA for 3D Animation & VFX.",
-      "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!",
-      "Feel free to contact me at..."
+      "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!"
     ],
+    // The photo collage. The first one is the big one. label = the handwritten note next to it
+    photos: [
+      { name: "me", img: "images/about.jpg", label: "me!", alt: "Matt Leung outside with his dog" },
+      { name: "climb", img: "images/about-climbing.jpg", label: "climbing", alt: "Matt bouldering at an indoor climbing gym" },
+      { name: "pets", img: "images/about-gooby-and-miso.jpg", label: "Gooby & Miso", alt: "Gooby the dog in a party hat and Miso the cat, looking at a birthday steak with two candles" },
+      { name: "bike", img: "images/about-motorcycle.jpg", label: "my bike", alt: "Matt winking in a motorcycle helmet next to his motorcycle" }
+    ],
+    hobbiesTitle: "When I'm not animating, I'm...",
+    hobbies: [
+      { icon: "🏋️", text: "Working out and staying active" },
+      { icon: "🏅", text: "Playing sports" },
+      { icon: "🏍️", text: "Out riding my motorcycle" },
+      { icon: "✨", text: "Trying something new" }
+    ],
+    petsTitle: "Gooby & Miso",
+    pets: "Meet my dog, Gooby, and my cat, Miso. Gooby has passed away, but he was like a little brother to me, and I still miss him.",
+    contact: "Feel free to contact me at...",
     email: "Mattleung27@gmail.com"
   }
 };
@@ -781,9 +817,15 @@ view.addEventListener("click", e => {
 function aboutPage() {
   const a = SITE.about;
   return `<h1>${a.title}</h1>
-    <div class="about">
-      <img src="${a.photo}" alt="Matt Leung outside with his dog" width="534" height="597">
-      <div class="prose">${a.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}${a.email ? `<p><a href="mailto:${esc(a.email)}">${esc(a.email)}</a></p>` : ""}</div>
+    <div class="collage">${a.photos.map(p => `<figure class="snap ${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.alt)}">
+      <figcaption>${esc(p.label)}<img src="images/arrow-hand.svg" alt=""></figcaption></figure>`).join("")}</div>
+    <div class="about-text">
+      ${a.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
+      <div class="about-cols">
+        <section><h2>${esc(a.hobbiesTitle)}</h2><ul>${a.hobbies.map(h => `<li><span aria-hidden="true">${h.icon}</span>${esc(h.text)}</li>`).join("")}</ul></section>
+        <section><h2>${esc(a.petsTitle)}</h2><p>${esc(a.pets)}</p></section>
+      </div>
+      <p>${esc(a.contact)} <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></p>
     </div>`;
 }
 
