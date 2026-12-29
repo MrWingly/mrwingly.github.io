@@ -306,7 +306,10 @@
   .work { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; max-width: 1640px; margin: 2rem auto 0; }
   .card { grid-column: span 3; position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
   .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-  .card[href="#us-five-forever"] > img { object-position: top; }
+  @media (min-width: 1001px) { .card { width: 100%; min-height: 100%; } }
+  .card.fit { background: #0d0d0d; }
+  .card.fit > img { height: auto; bottom: auto; }
+  @media (max-width: 1400px) { .card.fit { aspect-ratio: auto; flex-direction: column; } .card.fit > img { position: static; } .card.fit .label { flex: 1; } }
   .card:hover > img { transform: scale(1.04); }
   .card .label { position: relative; width: 100%; padding: 1.1rem 1.3rem; }
   .card.pic .label { background: rgba(20,20,20,.86); }
@@ -402,11 +405,11 @@ const SITE = {
   work: {
     title: "WORK",
     // Cards on the Work page, in this order.
-    //   image: optional picture (leave it out for a plain color card) | award: optional badge | link: where the card goes
+    //   image: optional picture (leave it out for a plain color card) | fit: show the whole picture, uncropped | award: optional badge | link: where the card goes
     list: [
       { title: "LOW TAPER FADE", text: "Character acting, 11 Second Club", award: "1st Place", link: "#low-taper-fade", image: "https://i.ytimg.com/vi/BK4c9aHkGNk/maxresdefault.jpg" },
       { title: "LG X SEA OTTER", text: "Anamorphic Times Square billboard", award: "LG Wonderbox Winner", link: "#lg-wonderbox", image: "images/times-square-billboard.jpg" },
-      { title: "US FIVE FOREVER", text: "Character modeling for a mystery game, out now on Steam", link: "#us-five-forever", image: "images/us-five-forever-key-art.jpg" },
+      { title: "US FIVE FOREVER", text: "Character modeling, out now on Steam", link: "#us-five-forever", image: "images/us-five-forever-title.jpg", fit: true },
       { title: "TRAINSFORMER", text: "Group project, rendered in Unreal Engine", link: "#trainsformer", image: "https://i.ytimg.com/vi/uYJnVmtT2GA/maxresdefault.jpg" }
     ]
   },
@@ -432,7 +435,7 @@ const SITE = {
       { links: [ { label: "Play free on Steam", url: "https://store.steampowered.com/app/4125820/Us_Five_Forever/" } ] },
       { heading: "CHARACTERS", plain: true },
       { row: [ { img: "images/us-five-forever-frat-boy-1-concept.jpg", alt: "Concept art of Frat Boy #1", below: "Frat Boy #1", credit: "Concept art: potatolyart & jonas_art_jonart" },
-               { img: "images/us-five-forever-gamers-concept.jpg", alt: "Concept art of the two gamers on a couch", below: "Gamer #2", credit: "Concept art: forestwongart & jonas_art_jonart" },
+               { img: "images/us-five-forever-gamer-2-concept.jpg", alt: "Concept art of Gamer #2 in a shark hoodie", below: "Gamer #2", credit: "Concept art: forestwongart & jonas_art_jonart" },
                { img: "images/us-five-forever-sorority-girl-1-concept.jpg", alt: "Concept art of Sorority Girl #1", below: "Sorority Girl #1", credit: "Concept art: jonas_art_jonart" } ] },
       { text: [ "Role: Character modeling.", "Studio: Sunday Studios." ], credits: true }
     ]
@@ -441,8 +444,8 @@ const SITE = {
     title: "TRAINSFORMER",
     blocks: [
       { text: [
-        "Part train, part skeleton, and loose on a desert railway. Trainsformer is a four-person group project rendered in Unreal Engine.",
-        "I contributed to the animation, modeling, look development, rigging and FX." ], sub: true },
+        "A transforming train, an alien dog, and a trip into space. Trainsformer is a four-person group project rendered in Unreal Engine.",
+        "I modeled and rigged the alien dog, animated the transformation scenes, and created every scene set in space. I also handled environment look development, contributed FX, and brought the Alembic caches into Unreal." ], sub: true },
       { row: [ { youtube: "uYJnVmtT2GA", title: "Trainsformer" } ] },
       { text: [ "Team: Matthew Leung, Vinh Vo, Hyelim Chung, and Ellesting Zhu.", "Rendered in Unreal Engine." ], credits: true }
     ]
@@ -525,7 +528,7 @@ function reelsPage() {
 function workPage() {
   const w = SITE.work;
   return `<h1>${w.title}</h1><div class="work">${w.list.map(c =>
-    `<a class="card${c.image ? " pic" : ""}" href="${esc(c.link)}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ""}${c.award ? `<span class="award">${esc(c.award)}</span>` : ""}
+    `<a class="card${c.image ? " pic" : ""}${c.fit ? " fit" : ""}" href="${esc(c.link)}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ""}${c.award ? `<span class="award">${esc(c.award)}</span>` : ""}
       <span class="label"><b>${esc(c.title)}</b><span>${esc(c.text)}</span></span></a>`).join("")}</div>`;
 }
 
