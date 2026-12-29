@@ -311,26 +311,23 @@
   .snap figcaption img { position: absolute; width: 58px; }
   .snap.me { left: 31.5%; top: 8%; width: 38%; z-index: 2; }
   .snap.climb { left: 1%; top: 1%; width: 22.5%; rotate: -5deg; }
-  .snap.pets { left: 11.5%; top: 46%; width: 22%; rotate: 4deg; z-index: 3; }
+  .snap.pets { left: 17%; top: 50%; width: 22%; rotate: 4deg; z-index: 3; }
   .snap.bike { left: 71.5%; top: 24%; width: 25%; rotate: 4deg; z-index: 1; }
   .me figcaption { left: 86%; top: -11%; } .me figcaption img { left: -70px; top: 4px; }
   .climb figcaption { left: 106%; top: 6%; rotate: 5deg; } .climb figcaption img { left: 0; top: 36px; }
-  .pets figcaption { right: 104%; top: 62%; rotate: -4deg; } .pets figcaption img { right: 0; top: -52px; transform: scale(-1, 1) rotate(-30deg); }
+  .pets figcaption { right: 106%; top: 26%; rotate: -4deg; width: 68%; text-align: right; }
+  .snap small { display: block; margin-top: .6rem; white-space: normal; font: 400 clamp(.75rem, 1.05cqw, .9rem)/1.4 "Noto Sans", sans-serif; color: #cfcfcf; }
+  .pets figcaption img { right: 0; top: -52px; transform: scale(-1, 1) rotate(-30deg); }
   .bike figcaption { left: 42%; top: -19%; rotate: -4deg; } .bike figcaption img { left: -66px; top: 14px; transform: rotate(-20deg); }
   .about-text { max-width: 1040px; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; font-size: clamp(1.05rem, 1.3vw, 1.35rem); font-weight: 500; line-height: 1.5; }
   .about-text > p + p { margin-top: 1.2rem; }
-  .about-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 2.2rem 0; }
-  .about-cols section { background: var(--card); border-radius: 8px; padding: 1.4rem 1.6rem; }
-  .about-cols h2 { font-family: inherit; font-size: 1.1em; font-weight: 700; text-transform: none; color: #fff; margin-bottom: .7rem; }
-  .about-cols ul { list-style: none; } .about-cols li { display: flex; gap: .7rem; } .about-cols li + li { margin-top: .45rem; }
   .about-text a { color: var(--accent); }
   @media (max-width: 1000px) {
     .collage { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; max-width: 640px; }
     .snap, .snap.me, .snap.climb, .snap.pets, .snap.bike { position: static; width: auto; rotate: none; }
     .snap.me { grid-column: 1 / -1; } .snap.bike { grid-column: 1 / -1; width: 62%; justify-self: center; }
     .snap.climb > img, .snap.pets > img { aspect-ratio: 4 / 5; object-fit: cover; }
-    .snap figcaption { position: static; rotate: none; text-align: center; margin-top: .6rem; font-size: 1.5rem; } .snap figcaption img { display: none; }
-    .about-cols { grid-template-columns: minmax(0, 1fr); }
+    .snap figcaption { position: static; rotate: none; width: auto; text-align: center; margin-top: .6rem; font-size: 1.5rem; } .snap figcaption img { display: none; }
   }
 
   /* Work page cards */
@@ -430,19 +427,19 @@ const SITE = {
     // Shown top to bottom, in this order.
     // Each breakdown line: name, what you did, and (optional) credit for other people's work or a link.
     list: [
-      { title: "ANIMATION REEL", youtube: "SJAYAVAVy8s", breakdown: [
+      { title: "ANIMATION REEL", youtube: "SJAYAVAVy8s", poster: "images/reel-animation.jpg", breakdown: [
         { name: "Pokémon Worlds 2026", text: "Animated a library of Pokémon cycles (walk, run, idle, roar) used to populate scenes. Also animated the shots of Ditto and Meltan, the Spheals on the skate ramp, and Kirlia missing her bus.", credit: "Made at Jabimation as an animation intern" },
         { name: "Hoodwink", text: "Ranged attack animation for a game, focused on overlap and flow.", credit: "Hoodwink rig by Mario Musov" },
         { name: "TMNT Pizza Chase", text: "Character animation and shot layout.", link: { label: "Full animation here.", url: "#tmnt-pizza-chase" }, credit: "Turtle rigs by Kiel Figgins" },
         { name: "11 Second Club, 1st Place (March 2026)", text: "Character acting to supplied audio.", credit: "M-Rigs by Ramon Arango" }
       ] },
-      { title: "RIGGING REEL", youtube: "h0YGsIgg2Uw", breakdown: [
+      { title: "RIGGING REEL", youtube: "h0YGsIgg2Uw", poster: "images/reel-rigging.jpg", breakdown: [
         { name: "Stara", text: "3D modeling and rig. Blender, Rigify, light-reactive toon shader.", credit: "Concept art and commission by Farid Sandoval" },
         { name: "Planet Panic - Zeus and Pibbles", text: "3D modeling, rigs, and animation. Rigged with Zoo Tools (Hive).", credit: "Concept art and commission by Gene Goldstein" },
         { name: "Bridge", text: "Rigged with my own modular auto-rigging tool, built with Claude. Supports IK/FK, bendy and twist joints. Demo on request." },
         { name: "Black Pearl", text: "3D modeling, rig, and animation. Rigged with Advanced Skeleton.", credit: "Concept by Hou China" }
       ] },
-      { title: "CHAR ART REEL", youtube: "mXlPXIQMGVQ", breakdown: [
+      { title: "CHAR ART REEL", youtube: "mXlPXIQMGVQ", poster: "images/reel-character-art.jpg", breakdown: [
         { name: "Ben 10", text: "All aspects except flames, lightning, and particle FX. Marvelous Designer cloth, curve-driven hair.", credit: "FX: Alec Fiden" },
         { name: "TMNT", text: "All aspects. 2D-style look. Blender Grease Pencil." },
         { name: "Finn and Jake", text: "All aspects. Watercolor look with 80+ lights and a light-reactive shader." },
@@ -689,24 +686,16 @@ const SITE = {
     title: "ABOUT ME",
     paragraphs: [
       "Hello, I'm Matt! I'm a 3D animator who loves creative storytelling and creating pieces that leave people inspired. I'm located in New York, and am in the class of 2027 at SVA for 3D Animation & VFX.",
-      "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!"
+      "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!",
+      "My hobbies when I'm not animating are fitness, sports, motorcycling, and trying new things."
     ],
-    // The photo collage. The first one is the big one. label = the handwritten note next to it
+    // The photo collage. The first one is the big one. label = the handwritten words next to it, note = optional small text under the label
     photos: [
       { name: "me", img: "images/about.jpg", label: "me!", alt: "Matt Leung outside with his dog" },
       { name: "climb", img: "images/about-climbing.jpg", label: "climbing", alt: "Matt bouldering at an indoor climbing gym" },
-      { name: "pets", img: "images/about-gooby-and-miso.jpg", label: "Gooby & Miso", alt: "Gooby the dog in a party hat and Miso the cat, looking at a birthday steak with two candles" },
+      { name: "pets", img: "images/about-gooby-and-miso.jpg", label: "Gooby & Miso", note: "Meet my dog Gooby and cat Miso. Gooby passed away, he was like my little brother, and I still miss him.", alt: "Gooby the dog in a party hat and Miso the cat, looking at a birthday steak with two candles" },
       { name: "bike", img: "images/about-motorcycle.jpg", label: "my bike", alt: "Matt winking in a motorcycle helmet next to his motorcycle" }
     ],
-    hobbiesTitle: "When I'm not animating, I'm...",
-    hobbies: [
-      { icon: "🏋️", text: "Working out and staying active" },
-      { icon: "🏅", text: "Playing sports" },
-      { icon: "🏍️", text: "Out riding my motorcycle" },
-      { icon: "✨", text: "Trying something new" }
-    ],
-    petsTitle: "Gooby & Miso",
-    pets: "Meet my dog, Gooby, and my cat, Miso. Gooby has passed away, but he was like a little brother to me, and I still miss him.",
     contact: "Feel free to contact me at...",
     email: "Mattleung27@gmail.com"
   }
@@ -733,7 +722,7 @@ const ytBox = (id, title, small, poster) => `<div class="video" data-yt="${esc(i
     style="background-image:${poster ? `url('${esc(poster)}'), ` : ""}${small ? "" : `url('https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg'), `}url('https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg')"></button></div>`;
 
 const reelCard = (r, i) => `<section class="reel-col" id="reel-${i + 1}">
-    <h2>${esc(r.title)}</h2>${ytBox(r.youtube, r.title)}
+    <h2>${esc(r.title)}</h2>${ytBox(r.youtube, r.title, false, r.poster)}
     <div class="breakdown"><h3>BREAKDOWN</h3><ol>${r.breakdown.map(b =>
       `<li><b>${esc(b.name)}:</b> ${esc(b.text)}${b.link ? ` <a href="${esc(b.link.url)}">${esc(b.link.label)}</a>` : ""}${b.credit ? ` <i>${esc(b.credit)}</i>` : ""}</li>`).join("")}</ol></div>
   </section>`;
@@ -818,13 +807,9 @@ function aboutPage() {
   const a = SITE.about;
   return `<h1>${a.title}</h1>
     <div class="collage">${a.photos.map(p => `<figure class="snap ${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.alt)}">
-      <figcaption>${esc(p.label)}<img src="images/arrow-hand.svg" alt=""></figcaption></figure>`).join("")}</div>
+      <figcaption>${esc(p.label)}<img src="images/arrow-hand.svg" alt="">${p.note ? `<small>${esc(p.note)}</small>` : ""}</figcaption></figure>`).join("")}</div>
     <div class="about-text">
       ${a.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
-      <div class="about-cols">
-        <section><h2>${esc(a.hobbiesTitle)}</h2><ul>${a.hobbies.map(h => `<li><span aria-hidden="true">${h.icon}</span>${esc(h.text)}</li>`).join("")}</ul></section>
-        <section><h2>${esc(a.petsTitle)}</h2><p>${esc(a.pets)}</p></section>
-      </div>
       <p>${esc(a.contact)} <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></p>
     </div>`;
 }
