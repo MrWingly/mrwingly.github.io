@@ -303,14 +303,11 @@
   .cs-text.credits p + p { margin-top: .3rem; }
 
   /* Work page cards */
-  .work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; max-width: 1640px; margin: 2rem auto 0; }
-  .card { grid-column: span 4; position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
+  .work { --gap: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: 1640px; margin: 2rem auto 0; }
+  .card { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
   .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-  .card:nth-child(-n+2) { grid-column: span 6; }
-  /* 9 cards: two big, a row of three, a row of four (on small laptops the last one sits centered) */
-  @media (min-width: 1201px) { .card:nth-child(n+6) { grid-column: span 3; } }
-  @media (min-width: 1001px) and (max-width: 1200px) { .card:nth-child(9) { grid-column: 5 / span 4; } }
-  @media (min-width: 1001px) { .card { width: 100%; min-height: 100%; } }
+  /* two big cards first, then three per row; leftovers sit centered */
+  .card:nth-child(-n+2) { flex-basis: calc((100% - var(--gap)) / 2); }
   .card:nth-child(n+3) .label b { font-size: clamp(1.05rem, 1.35vw, 1.4rem); }
   .card.fit { background: #0d0d0d; }
   .card.fit { aspect-ratio: auto; flex-direction: column; }
@@ -346,8 +343,7 @@
 
   @media (max-width: 1000px) {
     .reels, .reel-col, .reel-col + .reel-col { grid-template-columns: minmax(0, 1fr); }
-    .work { grid-template-columns: minmax(0, 1fr); }
-    .card, .card:nth-child(-n+2) { grid-column: auto; }
+    .card, .card:nth-child(-n+2) { flex-basis: 100%; }
     .card:not(.pic) { aspect-ratio: auto; min-height: 8rem; }
   }
 
@@ -437,7 +433,11 @@ const SITE = {
       { title: "HULK-SMASH", text: "Animation, look-dev, lighting", link: "#hulk-smash", image: "images/hulk-smash-thumb.jpg" },
       { title: "TMNT PIZZA CHASE", text: "Animation, look-dev, lighting", link: "#tmnt-pizza-chase", image: "images/tmnt-pizza-chase-thumb.jpg" },
       { title: "CUPPY CAT", text: "Creature animation, look-dev, lighting", link: "#cuppy-cat", image: "images/cuppy-cat-thumb.jpg" },
-      { title: "24 HOUR CHALLENGE", text: "Group film made in under 24 hours", link: "#24-hour-challenge", image: "images/24-hour-challenge-thumb.jpg" }
+      { title: "24 HOUR CHALLENGE", text: "Group film made in under 24 hours", link: "#24-hour-challenge", image: "images/24-hour-challenge-thumb.jpg" },
+      { title: "I'M JUST KEN", text: "Lego remake", link: "#im-just-ken", image: "images/im-just-ken-thumb.jpg" },
+      { title: "GOING MERRY", text: "One Piece fan art", link: "#going-merry", image: "images/going-merry-thumb.jpg" },
+      { title: "BLOOD DRAGON", text: "Creature modeling, animation, look-dev", link: "#blood-dragon", image: "images/blood-dragon-thumb.jpg" },
+      { title: "CELLESTIUM", text: "Character modeling, animation, look-dev", link: "#cellestium", image: "images/cellestium-thumb.jpg" }
     ]
   },
   "low-taper-fade": {
@@ -531,10 +531,52 @@ const SITE = {
     title: "24 HOUR CHALLENGE",
     blocks: [
       { text: [
-        "Two players, one card game, and a lot of dirty looks. Our team of five made this film from scratch in under 24 hours for a 2025 animation challenge.",
+        "Two players, one card game, and a lot of dirty looks. Our team of five made this film from scratch in under 24 hours for the 2025 24 Hours Animation Contest for Students. The theme was \"Flip Your Perspective!\"",
         "I modeled, rigged and textured the player in the red hoodie, textured the environment, and handled the compositing." ], sub: true },
       { row: [ { video: "videos/24-hour-challenge.mp4", poster: "images/24-hour-challenge-thumb.jpg", title: "24 Hour Challenge" } ] },
       { text: [ "Team: Matthew Leung, Vinh Vo, Zhiqi Liu, Ellesting Zhu, and Hershey Arun." ], credits: true }
+    ]
+  },
+  "im-just-ken": {
+    title: "I'M JUST KEN",
+    blocks: [
+      { text: [
+        "He's just Ken, now in brick form. A shot-for-shot Lego remake of the beach battle from Barbie.",
+        "I handled the animation, set dressing and modeling, matching the film's staging and camera with Lego characters and a brick-built beach." ], sub: true },
+      { row: [ { video: "videos/im-just-ken.mp4", poster: "images/im-just-ken-thumb.jpg", title: "I'M JUST KEN" } ] },
+      { text: [ "Animation, set dressing, and modeling: Matthew Leung.", "Fan remake of a scene from Barbie (2023)." ], credits: true }
+    ]
+  },
+  "going-merry": {
+    title: "GOING MERRY",
+    blocks: [
+      { text: [
+        "The Straw Hats' first ship takes on rough seas, from the waterline up to the flag.",
+        "I handled the modeling, texturing, lighting, FX and animation." ], sub: true },
+      { row: [ { video: "videos/going-merry.mp4", poster: "images/going-merry-thumb.jpg", title: "GOING MERRY" } ] },
+      { text: [ "Modeling, texturing, lighting, FX, and animation: Matthew Leung.", "Fan art of the series One Piece, created by Eiichiro Oda." ], credits: true }
+    ]
+  },
+  "blood-dragon": {
+    title: "BLOOD DRAGON",
+    blocks: [
+      { text: [
+        "A skinless dragon prowls a battlefield wall, then sweeps its tail right past the camera.",
+        "I took Tooth Wu's concept into 3D, covering the character and environment modeling, animation, look development, lighting and compositing." ], sub: true },
+      { row: [ { video: "videos/blood-dragon.mp4", poster: "images/blood-dragon-thumb.jpg", title: "BLOOD DRAGON" } ] },
+      { row: [ { img: "images/blood-dragon-concept.jpg", alt: "Concept painting of a red skinless dragon on a rock", below: "Concept art", credit: "By Tooth Wu" } ], width: "800px" },
+      { text: [ "Character and environment modeling, animation, look-dev, lighting, and compositing: Matthew Leung.", "Dragon concept by Tooth Wu." ], credits: true }
+    ]
+  },
+  "cellestium": {
+    title: "CELLESTIUM",
+    blocks: [
+      { text: [
+        "A wild-maned warrior leaps into overgrown ruins and lands ready for a fight.",
+        "I took TOART-STUDIO's concept into 3D, covering the character and environment modeling, animation, look development, lighting and compositing." ], sub: true },
+      { row: [ { video: "videos/cellestium.mp4", poster: "images/cellestium-thumb.jpg", title: "CELLESTIUM" } ] },
+      { row: [ { img: "images/cellestium-concept.jpg", alt: "Concept art of a horned warrior with a long orange mane and chained wrists", below: "Concept art", credit: "By TOART-STUDIO" } ], width: "460px" },
+      { text: [ "Character and environment modeling, animation, look-dev, lighting, and compositing: Matthew Leung.", "Character concept by TOART-STUDIO." ], credits: true }
     ]
   },
   "lg-wonderbox": {
@@ -641,7 +683,7 @@ function projectPage(key) {
     b.text    ? `<div class="cs-text${b.light ? " light" : ""}${b.sub ? " sub" : ""}${b.credits ? " credits" : ""}${b.center ? " center" : ""}">${b.text.map(p => `<p>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.text)}</a>` : esc(p)}</p>`).join("")}</div>` :
     b.links   ? `<div class="cs-links">${b.links.map(l => `<a class="box-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <img src="images/arrow-link.svg" alt=""></a>`).join("")}</div>` :
     b.one     ? `<div class="cs-one ${b.cls || ""}"><img src="${b.one}" alt="${esc(b.alt || "")}" loading="lazy"></div>` :
-    b.row     ? `<div class="cs-row${b.row.some(i => i.above) ? " end" : ""}" style="--n:${b.row.length}${b.cols ? `;--cols:${b.cols}` : ""}">${b.row.map(item).join("")}</div>` : "";
+    b.row     ? `<div class="cs-row${b.row.some(i => i.above) ? " end" : ""}" style="--n:${b.row.length}${b.cols ? `;--cols:${b.cols}` : ""}${b.width ? `;max-width:${b.width}` : ""}">${b.row.map(item).join("")}</div>` : "";
   return `<h1>${w.title}</h1>${w.blocks.map(block).join("")}<a class="back" href="#work">← BACK TO WORK</a>`;
 }
 
