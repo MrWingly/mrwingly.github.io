@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #141414;
@@ -307,18 +307,18 @@
   .collage { position: relative; max-width: 1200px; aspect-ratio: 1200 / 680; margin: clamp(1.5rem, 3vw, 3rem) auto 0; }
   .snap { position: absolute; margin: 0; }
   .snap > img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
-  .snap figcaption { position: absolute; white-space: nowrap; font: 400 clamp(1rem, 1.5cqw, 1.4rem)/1.1 var(--display); color: #fff; }
+  .snap figcaption { position: absolute; white-space: nowrap; font: 400 clamp(1.3rem, 2.1cqw, 2rem)/1 "Gochi Hand", "Comic Sans MS", cursive; color: #fff; }
   .snap figcaption img { position: absolute; width: 58px; }
   .snap.me { left: 37.5%; top: 8%; width: 36%; z-index: 2; }
   .snap.climb { left: 1%; top: 1%; width: 22.5%; rotate: -5deg; }
   .snap.pets { left: 15.5%; top: 50%; width: 20.5%; rotate: 4deg; z-index: 3; }
   .snap.bike { left: 76%; top: 24%; width: 23%; rotate: 4deg; z-index: 1; }
-  .me figcaption { left: 58%; top: -10%; } .me figcaption img { left: -70px; top: 4px; }
+  .me figcaption { left: 52%; top: -11%; } .me figcaption img { left: -68px; top: 16px; }
   .climb figcaption { left: 106%; top: 6%; rotate: 5deg; } .climb figcaption img { left: 0; top: 36px; }
   .pets figcaption { right: 106%; top: 26%; rotate: -4deg; width: 68%; text-align: right; }
   .snap small { display: block; margin-top: .6rem; white-space: normal; font: 400 clamp(.75rem, 1.05cqw, .9rem)/1.4 "Noto Sans", sans-serif; color: #cfcfcf; }
   .pets figcaption img { right: 0; top: -52px; transform: scale(-1, 1) rotate(-30deg); }
-  .bike figcaption { left: 40%; top: -17%; rotate: -4deg; } .bike figcaption img { left: -66px; top: 14px; transform: rotate(-20deg); }
+  .bike figcaption { left: 26%; top: -15%; rotate: -4deg; } .bike figcaption img { left: calc(100% + 8px); top: 16px; transform: scaleX(-1); }
   .about-text { max-width: 1040px; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; font-size: clamp(1.05rem, 1.3vw, 1.35rem); font-weight: 500; line-height: 1.5; }
   .about-text > p + p { margin-top: 1.2rem; }
   .about-text a { color: var(--accent); }
@@ -435,7 +435,7 @@
     .snap.bike { grid-column: auto; width: auto; justify-self: stretch; }
     .snap.bike > img { aspect-ratio: 4 / 5; object-fit: cover; }
     .snap.pets { grid-column: 1 / -1; order: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; }
-    .snap figcaption { font-size: 1rem; }
+    .snap figcaption { font-size: 1.45rem; }
     .snap.pets figcaption { text-align: left; margin: 0; }
     .snap small { font-size: .85rem; }
   }
@@ -734,7 +734,7 @@ const SITE = {
     paragraphs: [
       "Hello, I'm Matt! I'm a 3D animator who loves creative storytelling and creating pieces that leave people inspired. I'm located in New York, and am in the class of 2027 at SVA for 3D Animation & VFX.",
       "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!",
-      "My hobbies when I'm not animating are 🏋️‍♀️ fitness, 🏐 sports, 🏍️ motorcycling, and 🌟 trying new things."
+      "My hobbies when I'm not animating are fitness, sports, motorcycling, and trying new things."
     ],
     // The photo collage. The first one is the big one. label = the handwritten words next to it, note = optional small text under the label
     photos: [
@@ -829,7 +829,7 @@ view.addEventListener("click", e => {
 const bar = document.querySelector("header"), menu = bar.querySelector("nav");
 function setStick() {
   const small = matchMedia("(max-width: 1000px)").matches;
-  const hide = small ? menu.offsetTop - bar.offsetTop - 10 : -8;
+  const hide = small ? menu.offsetTop - 10 : -8;
   document.documentElement.style.setProperty("--stick", -hide + "px");
   document.documentElement.style.setProperty("--head", bar.offsetHeight - hide + "px");
 }
@@ -852,7 +852,7 @@ function aboutPage() {
   const a = SITE.about;
   return `<h1>${a.title}</h1>
     <div class="collage">${a.photos.map(p => `<figure class="snap ${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.alt)}">
-      <figcaption>${esc(p.label)}<img src="images/arrow-hand.svg" alt="">${p.note ? `<small>${esc(p.note)}</small>` : ""}</figcaption></figure>`).join("")}</div>
+      <figcaption>${esc(p.label)}<img src="images/arrow-hand${p.name === "me" || p.name === "bike" ? "-down" : ""}.svg" alt="">${p.note ? `<small>${esc(p.note)}</small>` : ""}</figcaption></figure>`).join("")}</div>
     <div class="about-text">
       ${a.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
     </div>`;
