@@ -219,10 +219,10 @@
   main > h1:not(.sr-only) {
     width: calc(100cqw - 1rem); margin-left: 50%; transform: translateX(-50%); margin-top: .5rem;
     text-align: left; color: var(--ink); line-height: 1.05; letter-spacing: 0;
-    font-size: clamp(2.6rem, 6.4vw, 7rem); padding: clamp(3rem, 7vw, 7.5rem) clamp(1.5rem, 7vw, 9rem);
+    font-size: clamp(2.2rem, 4.4vw, 4.8rem); padding: clamp(1.4rem, 2.6vw, 3rem) clamp(1.5rem, 7vw, 9rem);
     background: var(--band);
     border-radius: 8px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), calc(100% - 62px) 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 36px) 100%, 0 100%);
   }
 
   /* Demo reels: same three columns, now as cards */
@@ -702,7 +702,7 @@ const reelCard = (r, i) => `<section class="reel-col" id="reel-${i + 1}">
   </section>`;
 function reelsPage() {
   const r = SITE.reels;
-  return `<h1 class="sr-only">${esc(r.title)}</h1><div class="reels">${r.list.map(reelCard).join("")}</div>`;
+  return `<h1>${esc(r.title)}</h1><div class="reels">${r.list.map(reelCard).join("")}</div>`;
 }
 
 function workPage() {
