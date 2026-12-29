@@ -306,9 +306,12 @@
   .work { --gap: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); max-width: 1640px; margin: 2rem auto 0; }
   .card { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
   .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-  /* two big cards first, then three per row; leftovers sit centered */
-  .card:nth-child(-n+2) { flex-basis: calc((100% - var(--gap)) / 2); }
-  .card:nth-child(n+3) .label b { font-size: clamp(1.05rem, 1.35vw, 1.4rem); }
+  /* two big featured cards, then a gap, then three per row; leftovers sit centered */
+  .featured-title { font-family: var(--display); font-weight: 400; color: #fff; text-align: center; font-size: clamp(1.6rem, 3vw, 3rem); line-height: 1.1; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .work.featured { margin-top: clamp(1.2rem, 2vw, 2rem); }
+  .work.featured + .work { margin-top: clamp(3.5rem, 7vw, 7rem); }
+  .featured .card { flex-basis: calc((100% - var(--gap)) / 2); }
+  .work:not(.featured) .label b { font-size: clamp(1.05rem, 1.35vw, 1.4rem); }
   .card.fit { background: #0d0d0d; }
   .card.fit { aspect-ratio: auto; flex-direction: column; }
   .card.fit > img { position: static; height: auto; }
@@ -337,13 +340,13 @@
   .arrow:focus-visible { outline: 2px solid #fff; }
   .cs-row .arrow img { width: 18px; height: 18px; border-radius: 0; }
   .tag { color: #fff; font-size: .95rem; font-weight: 700; }
-  .clip { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; }
+  .clip { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border-radius: 8px; }
   .cs-text a { text-decoration: underline; }
   .cs-text a:hover { color: var(--accent); }
 
   @media (max-width: 1000px) {
     .reels, .reel-col, .reel-col + .reel-col { grid-template-columns: minmax(0, 1fr); }
-    .card, .card:nth-child(-n+2) { flex-basis: 100%; }
+    .card, .featured .card { flex-basis: 100%; }
     .card:not(.pic) { aspect-ratio: auto; min-height: 8rem; }
   }
 
@@ -422,11 +425,11 @@ const SITE = {
   },
   work: {
     title: "WORK",
-    // Cards on the Work page, in this order. The first two are bigger than the rest.
+    // Cards on the Work page, in this order. featured: true puts a card in the big "Featured" row at the top.
     //   image: optional picture (leave it out for a plain color card) | fit: show the whole picture, uncropped | award: optional badge | link: where the card goes
     list: [
-      { title: "LOW TAPER FADE", text: "Character acting, 11 Second Club", award: "1st Place", link: "#low-taper-fade", image: "https://i.ytimg.com/vi/BK4c9aHkGNk/maxresdefault.jpg" },
-      { title: "LG X SEA OTTER", text: "Anamorphic Times Square billboard", award: "LG Wonderbox Winner", link: "#lg-wonderbox", image: "images/times-square-billboard.jpg" },
+      { title: "LOW TAPER FADE", text: "Character acting, 11 Second Club", award: "1st Place", featured: true, link: "#low-taper-fade", image: "https://i.ytimg.com/vi/BK4c9aHkGNk/maxresdefault.jpg" },
+      { title: "LG X SEA OTTER", text: "Anamorphic Times Square billboard", award: "LG Wonderbox Winner", featured: true, link: "#lg-wonderbox", image: "images/times-square-billboard.jpg" },
       { title: "US FIVE FOREVER", text: "Character modeling, out now on Steam", link: "#us-five-forever", image: "images/us-five-forever-title.jpg", fit: true },
       { title: "TRAINSFORMER", text: "Group project, rendered in Unreal Engine", link: "#trainsformer", image: "https://i.ytimg.com/vi/uYJnVmtT2GA/maxresdefault.jpg" },
       { title: "SPIDER-SKATE", text: "Character animation", link: "#spider-skate", image: "images/spider-skate-thumb.jpg" },
@@ -437,7 +440,10 @@ const SITE = {
       { title: "I'M JUST KEN", text: "Lego remake", link: "#im-just-ken", image: "images/im-just-ken-thumb.jpg" },
       { title: "GOING MERRY", text: "One Piece fan art", link: "#going-merry", image: "images/going-merry-thumb.jpg" },
       { title: "BLOOD DRAGON", text: "Creature modeling, animation, look-dev", link: "#blood-dragon", image: "images/blood-dragon-thumb.jpg" },
-      { title: "CELLESTIUM", text: "Character modeling, animation, look-dev", link: "#cellestium", image: "images/cellestium-thumb.jpg" }
+      { title: "CELLESTIUM", text: "Character modeling, animation, look-dev", link: "#cellestium", image: "images/cellestium-thumb.jpg" },
+      { title: "DISPATCH", text: "Fan animation, models, and rigs", link: "#dispatch-fan-animation", image: "images/dispatch-fan-animation-thumb.jpg" },
+      { title: "LEONARDO", text: "TMNT sculpt", link: "#leonardo-sculpt", image: "images/leonardo-sculpt-thumb.jpg" },
+      { title: "STANLEYMOV", text: "Arcane-style commission", link: "#stanleymov-commission", image: "images/stanleymov-commission-thumb.jpg" }
     ]
   },
   "low-taper-fade": {
@@ -579,11 +585,46 @@ const SITE = {
       { text: [ "Character and environment modeling, animation, look-dev, lighting, and compositing: Matthew Leung.", "Character concept by TOART-STUDIO." ], credits: true }
     ]
   },
+  "dispatch-fan-animation": {
+    title: "DISPATCH FAN ANIMATION",
+    blocks: [
+      { text: [
+        "Robert tries to get through a shift while Invisigal watches over his shoulder. A fan animation based on Dispatch, the superhero workplace comedy by AdHoc Studio.",
+        "I modeled and rigged both characters, built the environment and props, and handled the animation and look development, recreating the game's comic-style look in 3D." ], sub: true },
+      { row: [ { video: "videos/dispatch-fan-animation.mp4", poster: "images/dispatch-fan-animation-thumb.jpg", title: "Dispatch Fan Animation" } ] },
+      { text: [ "Invisigal and Robert models and rigs: Matthew Leung.", "Environment and prop modeling, animation, and look-dev: Matthew Leung.", "Fan work based on Dispatch by AdHoc Studio." ], credits: true }
+    ]
+  },
+  "leonardo-sculpt": {
+    title: "LEONARDO SCULPT",
+    blocks: [
+      { text: [
+        "Swords drawn, bandana flying. Leonardo of the Teenage Mutant Ninja Turtles, posed on a rooftop ledge.",
+        "I sculpted and painted him in ZBrush, from the anatomy down to the wraps, leather, and carved shell." ], sub: true },
+      { row: [ { video: "videos/leonardo-sculpt.mp4", poster: "images/leonardo-sculpt-poster.jpg", title: "Leonardo turntable", loop: true } ] },
+      { row: [ { img: "images/leonardo-sculpt-color.jpg", alt: "Painted Leonardo sculpt, front and back" } ] },
+      { row: [ { img: "images/leonardo-sculpt-clay.jpg", alt: "Unpainted Leonardo sculpt, front and side" },
+               { img: "images/leonardo-sculpt-closeup.jpg", alt: "Close-up of the unpainted Leonardo sculpt" } ], width: "1050px" },
+      { text: [ "Sculpt: Matthew Leung.", "Referenced Sergio Khazov's sculpt for this piece." ], credits: true }
+    ]
+  },
+  "stanleymov-commission": {
+    title: "STANLEYMOV COMMISSION",
+    blocks: [
+      { text: [
+        "YouTuber StanleyMOV, reimagined as a character from the world of Arcane.",
+        "I took this commission from start to finish: modeling, rigging, texturing, and lighting." ], sub: true },
+      { row: [ { img: "images/stanleymov-commission-render.jpg", alt: "Final Arcane-style portrait of StanleyMOV in a gold frame", below: "Final render" },
+               { img: "images/stanleymov-commission-model.png", alt: "Untextured model in the final pose", below: "Model" },
+               { img: "images/stanleymov-commission-rig.png", alt: "Full-body wireframe with rig controls", below: "Wireframe and rig" } ] },
+      { text: [ "Modeling, rigging, texturing, and lighting: Matthew Leung.", "Commissioned by StanleyMOV." ], credits: true }
+    ]
+  },
   "lg-wonderbox": {
     title: "LG WONDERBOX",
     // The page is built top to bottom from these blocks:
     //   text: paragraphs | row: side-by-side items | one: single wide image | heading: big title
-    //   items can be { img }, { video, poster, title } for a file in the videos folder, or { youtube, title, above, below } (above/below = captions)
+    //   items can be { img }, { video, poster, title } for a file in the videos folder (add loop: true for silent looping turntables), or { youtube, title, above, below } (above/below = captions)
     //   links: buttons, each with a label and url
     //   { slides: [ { img, label, alt }, ... ], below, credit } makes an image slider with arrows
     blocks: [
@@ -657,15 +698,18 @@ function reelsPage() {
 
 function workPage() {
   const w = SITE.work;
-  return `<h1>${w.title}</h1><div class="work">${w.list.map(c =>
+  const card = c =>
     `<a class="card${c.image ? " pic" : ""}${c.fit ? " fit" : ""}" href="${esc(c.link)}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ""}${c.award ? `<span class="award">${esc(c.award)}</span>` : ""}
-      <span class="label"><b>${esc(c.title)}</b><span>${esc(c.text)}</span></span></a>`).join("")}</div>`;
+      <span class="label"><b>${esc(c.title)}</b><span>${esc(c.text)}</span></span></a>`;
+  return `<h1>${w.title}</h1><h2 class="featured-title">Featured</h2>
+    <div class="work featured">${w.list.filter(c => c.featured).map(card).join("")}</div>
+    <div class="work">${w.list.filter(c => !c.featured).map(card).join("")}</div>`;
 }
 
 function projectPage(key) {
   const w = SITE[key];
   const item = it => it.video
-    ? `<figure><video class="clip" controls playsinline preload="metadata" src="${esc(it.video)}" poster="${esc(it.poster)}" aria-label="${esc(it.title)}"></video></figure>`
+    ? `<figure><video class="clip" controls playsinline ${it.loop ? "autoplay muted loop" : ""} preload="metadata" src="${esc(it.video)}" poster="${esc(it.poster)}" aria-label="${esc(it.title)}"></video></figure>`
     : it.youtube
     ? `<figure>${it.above ? `<figcaption>${esc(it.above)}</figcaption>` : ""}${ytBox(it.youtube, it.title, it.smallThumb)}${it.below ? `<div class="under">${esc(it.below)}</div>` : ""}</figure>`
     : it.slides
