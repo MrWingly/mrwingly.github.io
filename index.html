@@ -298,7 +298,8 @@
 
   main:focus { outline: 0; }
   main > h1.plain:not(.sr-only) { background: none; color: #fff; text-align: center; clip-path: none; padding-top: 0; padding-bottom: 0; margin-bottom: clamp(2rem, 4vw, 4rem); }
-  .cs-text.sub p + p { font-size: clamp(1rem, 1.15vw, 1.4rem); font-weight: 400; margin-top: 1rem; }
+  .breakdown li a { color: var(--accent); text-decoration: underline; }
+  .cs-text.sub p + p { font-size: clamp(.9rem, .95vw, 1.1rem); font-weight: 400; margin-top: 1rem; }
   .cs-text.credits p { color: #9a9a9a; font-weight: 400; font-size: clamp(1rem, 1.15vw, 1.4rem); }
   .cs-text.credits p + p { margin-top: .3rem; }
 
@@ -406,12 +407,12 @@ const SITE = {
   reels: {
     title: "DEMO REELS",
     // Shown top to bottom, in this order.
-    // Each breakdown line: name, what you did, and (optional) credit for other people's work.
+    // Each breakdown line: name, what you did, and (optional) credit for other people's work or a link.
     list: [
       { title: "ANIMATION REEL", youtube: "SJAYAVAVy8s", breakdown: [
         { name: "Pokémon Worlds 2026", text: "Animated a library of Pokémon cycles (walk, run, idle, roar) used to populate scenes. Also animated the shots of Ditto and Meltan, the Spheals on the skate ramp, and Kirlia missing her bus.", credit: "Made at Jabimation as an animation intern" },
         { name: "Hoodwink", text: "Ranged attack animation for a game, focused on overlap and flow.", credit: "Hoodwink rig by Mario Musov" },
-        { name: "TMNT Pizza Chase", text: "Character animation and shot layout.", credit: "Turtle rigs by Kiel Figgins" },
+        { name: "TMNT Pizza Chase", text: "Character animation and shot layout.", link: { label: "Full animation here.", url: "#tmnt-pizza-chase" }, credit: "Turtle rigs by Kiel Figgins" },
         { name: "11 Second Club, 1st Place (March 2026)", text: "Character acting to supplied audio.", credit: "M-Rigs by Ramon Arango" }
       ] },
       { title: "RIGGING REEL", youtube: "h0YGsIgg2Uw", breakdown: [
@@ -437,14 +438,14 @@ const SITE = {
     // Cards on the Work page, in this order. featured: true puts a card in the big "Featured" row at the top.
     //   image: optional picture (leave it out for a plain color card) | fit: show the whole picture, uncropped | award: optional badge | link: where the card goes
     list: [
-      { title: "LOW TAPER FADE", text: "Character acting, 11 Second Club", award: "1st Place", featured: true, link: "#low-taper-fade", image: "https://i.ytimg.com/vi/BK4c9aHkGNk/maxresdefault.jpg" },
-      { title: "LG X SEA OTTER", text: "Anamorphic Times Square billboard", award: "LG Wonderbox Winner", featured: true, link: "#lg-wonderbox", image: "images/times-square-billboard.jpg" },
-      { title: "US FIVE FOREVER", text: "Character modeling, out now on Steam", link: "#us-five-forever", image: "images/us-five-forever-title.jpg", fit: true },
-      { title: "TRAINSFORMER", text: "Group project, rendered in Unreal Engine", link: "#trainsformer", image: "images/trainsformer-thumb.jpg" },
+      { title: "LOW TAPER FADE", text: "Character acting", award: "1st Place - 11 Second Club", featured: true, link: "#low-taper-fade", image: "https://i.ytimg.com/vi/BK4c9aHkGNk/maxresdefault.jpg" },
+      { title: "LG X SEA OTTER", text: "Anamorphic Times Square billboard", award: "1st Place - LG Wonderbox Winner", featured: true, link: "#lg-wonderbox", image: "images/times-square-billboard.jpg" },
+      { title: "US FIVE FOREVER", text: "Game released on Steam 2026", link: "#us-five-forever", image: "images/us-five-forever-title.jpg", fit: true },
+      { title: "TRAINSFORMER", text: "Group project - Rendered in Unreal Engine", link: "#trainsformer", image: "images/trainsformer-thumb.jpg" },
       { title: "SPIDER-SKATE", text: "Character animation", link: "#spider-skate", image: "images/spider-skate-cover.jpg", fit: true },
-      { title: "HULK-SMASH", text: "Animation, look-dev, lighting", link: "#hulk-smash", image: "images/hulk-smash-thumb.jpg" },
+      { title: "HULK-SMASH", text: "Character animation, look-dev, lighting", link: "#hulk-smash", image: "images/hulk-smash-thumb.jpg" },
       { title: "TMNT PIZZA CHASE", text: "Animation, look-dev, lighting", link: "#tmnt-pizza-chase", image: "images/tmnt-pizza-chase-thumb.jpg" },
-      { title: "CUPPY CAT", text: "Creature animation, look-dev, lighting", link: "#cuppy-cat", image: "images/cuppy-cat-thumb.jpg" },
+      { title: "CAT!", text: "Creature animation, look-dev, lighting", link: "#cuppy-cat", image: "images/cuppy-cat-thumb.jpg" },
       { title: "24 HOUR CHALLENGE", text: "Group film made in under 24 hours", link: "#24-hour-challenge", image: "images/24-hour-challenge-thumb.jpg" },
       { title: "I'M JUST KEN", text: "Lego remake", link: "#im-just-ken", image: "images/im-just-ken-thumb.jpg" },
       { title: "GOING MERRY", text: "One Piece fan art", link: "#going-merry", image: "images/going-merry-thumb.jpg" },
@@ -452,7 +453,7 @@ const SITE = {
       { title: "CELLESTIUM", text: "Character modeling, animation, look-dev", link: "#cellestium", image: "images/cellestium-thumb.jpg", fit: true },
       { title: "DISPATCH", text: "Fan animation, models, and rigs", link: "#dispatch-fan-animation", image: "images/dispatch-fan-animation-thumb.jpg" },
       { title: "STANLEYMOV", text: "Arcane-style commission", link: "#stanleymov-commission", image: "images/stanleymov-commission-thumb.jpg" },
-      { title: "PLANET PANIC", text: "Commission: modeling, rigs, animation", link: "#planet-panic-commission", image: "images/planet-panic-thumb.jpg" }
+      { title: "PLANET PANIC", text: "Character modeling, rigs, animation - Commission", link: "#planet-panic-commission", image: "images/planet-panic-thumb.jpg" }
     ]
   },
   "low-taper-fade": {
@@ -481,7 +482,7 @@ const SITE = {
                  { img: "images/us-five-forever-frat-boy-1-concept.jpg", label: "Concept art", alt: "Concept art of Frat Boy #1" },
                  { img: "images/us-five-forever-frat-boy-1-model.png", label: "Model", alt: "3D model of Frat Boy #1, front, side and back" },
                  { img: "images/us-five-forever-frat-boy-1-wireframe.png", label: "Wireframe", alt: "Wireframe of Frat Boy #1, front, side and back" } ] },
-               { below: "Gamer #2 (shark)", credit: "Concept art: forestwongart & jonas_art_jonart", slides: [
+               { below: "Gamer #2 (Shark)", credit: "Concept art: forestwongart & jonas_art_jonart", slides: [
                  { img: "images/us-five-forever-gamers-concept.jpg", label: "Concept art", alt: "Concept art of two gamers on a couch, one in a dinosaur suit and one in a shark suit" },
                  { img: "images/us-five-forever-gamer-2-model.png", label: "Model", alt: "3D model of Gamer #2, front, side and back" },
                  { img: "images/us-five-forever-gamer-2-wireframe.png", label: "Wireframe", alt: "Wireframe of Gamer #2, front, side and back" } ] },
@@ -496,7 +497,7 @@ const SITE = {
     title: "TRAINSFORMER",
     blocks: [
       { text: [
-        "A transforming train, an alien dog, and a trip into space. Trainsformer is a four-person group project rendered in Unreal Engine.",
+        "A transforming train, alien dogs, an epic showdown on a deserted planet. Trainsformer was a four-person group project rendered in Unreal Engine.",
         "I modeled and rigged the alien dog, animated the transformation scenes, and created every scene set in space. I also handled environment look development, contributed FX, and brought the Alembic caches into Unreal." ], sub: true },
       { row: [ { youtube: "uYJnVmtT2GA", title: "Trainsformer", poster: "images/trainsformer-thumb.jpg" } ] },
       { text: [ "Team: Matthew Leung, Vinh Vo, Hyelim Chung, and Ellesting Zhu.", "Rendered in Unreal Engine." ], credits: true }
@@ -506,8 +507,8 @@ const SITE = {
     title: "SPIDER-SKATE",
     blocks: [
       { text: [
-        "Spider-Man skates the rooftops, ditches the board and swings off through New York.",
-        "I animated the piece. Sana Kakamanu modeled the environment, and we worked together on the look development and rendering." ], sub: true },
+        "Spider-Man skates the rooftops, ditches the board, and swings off through the city.",
+        "I animated this piece. Sana Kakamanu modeled the environment, and we worked together on the look development and rendering." ], sub: true },
       { row: [ { video: "videos/spider-skate.mp4", poster: "images/spider-skate-cover.jpg", title: "SPIDER-SKATE" } ] },
       { text: [ "Animation: Matthew Leung.", "Environment modeling: Sana Kakamanu.", "Look-dev and rendering: Matthew Leung and Sana Kakamanu.", "Rig by Sahil Banik." ], credits: true }
     ]
@@ -516,8 +517,8 @@ const SITE = {
     title: "HULK-SMASH",
     blocks: [
       { text: [
-        "Hulk versus helicopters: a street-level charge, one huge leap and a comic book finish.",
-        "I handled the animation, look development and lighting, pushing for heavy, powerful movement and a gritty comic book mood." ], sub: true },
+        "Hulk, enraged by a helicopter, runs and takes one huge leap and strikes a comic book finish.",
+        "I handled the animation, look development, and lighting, pushing for heavy, powerful movement and a gritty comic book mood." ], sub: true },
       { row: [ { video: "videos/hulk-smash.mp4", poster: "images/hulk-smash-thumb.jpg", title: "HULK-SMASH" } ] },
       { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Hulk rig by Firelight Animation Studio." ], credits: true }
     ]
@@ -527,17 +528,17 @@ const SITE = {
     blocks: [
       { text: [
         "Four turtles, one last slice. A chase through the sewers where nobody wants to share.",
-        "I handled the animation, look development and lighting, keeping the action moving while still telling a clear story." ], sub: true },
+        "I handled the animation, look development and lighting, keeping the action moving while still telling a clear story. The \"main character\" in this piece, I wanted to be the pizza box!" ], sub: true },
       { row: [ { video: "videos/tmnt-pizza-chase.mp4", poster: "images/tmnt-pizza-chase-thumb.jpg", title: "TMNT PIZZA CHASE" } ] },
       { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Turtle rigs by Kiel Figgins." ], credits: true }
     ]
   },
   "cuppy-cat": {
-    title: "CUPPY CAT",
+    title: "CAT!",
     blocks: [
       { text: [
         "A cat, a cup and a kitchen counter. You already know how this ends.",
-        "I handled the animation, look development and lighting, using bold color to match the cat's mischievous personality." ], sub: true },
+        "I handled the animation, look development, and lighting. Focused on quadruped animation, getting realistic cat movements and acting choices." ], sub: true },
       { row: [ { video: "videos/cuppy-cat.mp4", poster: "images/cuppy-cat-thumb.jpg", title: "CUPPY CAT" } ] },
       { text: [ "Animation, look-dev, and lighting: Matthew Leung.", "Cat rig by Agora." ], credits: true }
     ]
@@ -546,8 +547,8 @@ const SITE = {
     title: "24 HOUR CHALLENGE",
     blocks: [
       { text: [
-        "Two players, one card game, and a lot of dirty looks. Our team of five made this film from scratch in under 24 hours for the 2025 24 Hours Animation Contest for Students. The theme was \"Flip Your Perspective!\"",
-        "I modeled, rigged and textured the player in the red hoodie, textured the environment, and handled the compositing." ], sub: true },
+        "Our team of five made this film from scratch in under 24 hours for the 2025 24-Hour Animation Contest for Students. The theme was \"Flip Your Perspective!\"",
+        "I modeled, rigged, and textured the kid in the red hoodie, textured the environment, and handled the compositing." ], sub: true },
       { row: [ { video: "videos/24-hour-challenge.mp4", poster: "images/24-hour-challenge-thumb.jpg", title: "24 Hour Challenge" } ] },
       { text: [ "Team: Matthew Leung, Vinh Vo, Zhiqi Liu, Ellesting Zhu, and Hershey Arun." ], credits: true }
     ]
@@ -556,8 +557,8 @@ const SITE = {
     title: "I'M JUST KEN",
     blocks: [
       { text: [
-        "He's just Ken, now in brick form. A shot-for-shot Lego remake of the beach battle from Barbie.",
-        "I handled the animation, set dressing and modeling, matching the film's staging and camera with Lego characters and a brick-built beach." ], sub: true },
+        "He's just Ken, now in LEGO form. A shot-for-shot LEGO remake of the beach battle from Barbie.",
+        "I handled the animation, set dressing and modeling, matching the film's staging and camera with Lego characters and a brick-built beach. Made different face textures for Ken to fit the dialogue which was animated." ], sub: true },
       { row: [ { video: "videos/im-just-ken.mp4", poster: "images/im-just-ken-thumb.jpg", title: "I'M JUST KEN" } ] },
       { text: [ "Animation, set dressing, and modeling: Matthew Leung.", "Fan remake of a scene from Barbie (2023)." ], credits: true }
     ]
@@ -566,8 +567,8 @@ const SITE = {
     title: "GOING MERRY",
     blocks: [
       { text: [
-        "The Straw Hats' first ship takes on rough seas, from the waterline up to the flag.",
-        "I handled the modeling, texturing, lighting, FX and animation." ], sub: true },
+        "The Straw Hats' Going Merry takes on rough seas.",
+        "I handled the modeling, texturing, lighting, FX, and animation." ], sub: true },
       { row: [ { video: "videos/going-merry.mp4", poster: "images/going-merry-thumb.jpg", title: "GOING MERRY" } ] },
       { text: [ "Modeling, texturing, lighting, FX, and animation: Matthew Leung.", "Fan art of the series One Piece, created by Eiichiro Oda." ], credits: true }
     ]
@@ -576,7 +577,7 @@ const SITE = {
     title: "BLOOD DRAGON",
     blocks: [
       { text: [
-        "A skinless dragon prowls a battlefield wall, then sweeps its tail right past the camera.",
+        "A war dragon prowls a battlefield wall, gets shot by arrows, and takes off into the skies.",
         "I took Tooth Wu's concept into 3D, covering the character and environment modeling, animation, look development, lighting and compositing." ], sub: true },
       { row: [ { video: "videos/blood-dragon.mp4", poster: "images/blood-dragon-thumb.jpg", title: "BLOOD DRAGON" } ] },
       { row: [ { img: "images/blood-dragon-concept.jpg", alt: "Concept painting of a red skinless dragon on a rock", below: "Concept art", credit: "By Tooth Wu" } ], width: "800px" },
@@ -587,7 +588,7 @@ const SITE = {
     title: "CELLESTIUM",
     blocks: [
       { text: [
-        "A wild-maned warrior leaps into overgrown ruins and lands ready for a fight.",
+        "A wild warrior leaps into overgrown ruins and lands ready for a fight.",
         "I took TOART-STUDIO's concept into 3D, covering the character and environment modeling, animation, look development, lighting and compositing." ], sub: true },
       { row: [ { video: "videos/cellestium.mp4", poster: "images/cellestium-thumb.jpg", title: "CELLESTIUM" } ] },
       { row: [ { img: "images/cellestium-concept.jpg", alt: "Concept art of a horned warrior with a long orange mane and chained wrists", below: "Concept art", credit: "By TOART-STUDIO" } ], width: "460px" },
@@ -599,7 +600,7 @@ const SITE = {
     blocks: [
       { text: [
         "Robert tries to get through a shift while Invisigal watches over his shoulder. A fan animation based on Dispatch, the superhero workplace comedy by AdHoc Studio.",
-        "I modeled and rigged both characters, built the environment and props, and handled the animation and look development, recreating the game's comic-style look in 3D." ], sub: true },
+        "I modeled and rigged both characters, built the environment and props, and handled the animation and look development, recreating the game's 2D style look in 3D." ], sub: true },
       { row: [ { video: "videos/dispatch-fan-animation.mp4", poster: "images/dispatch-fan-animation-thumb.jpg", title: "Dispatch Fan Animation" } ] },
       { text: [ "Invisigal and Robert models and rigs: Matthew Leung.", "Environment and prop modeling, animation, and look-dev: Matthew Leung.", "Fan work based on Dispatch by AdHoc Studio." ], credits: true }
     ]
@@ -667,8 +668,8 @@ const SITE = {
     title: "ABOUT ME",
     photo: "images/about.jpg",
     paragraphs: [
-      "Hello! My name is Matt! I'm located in New York, and currently enrolled at SVA for 3D Animation & VFX 2027.",
-      "I specialize in everything characters; so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!",
+      "Hello, I'm Matt! I'm a 3D animator who loves creative storytelling and creating pieces that leave people inspired. I'm located in New York, and am in the class of 2027 at SVA for 3D Animation & VFX.",
+      "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!",
       "Feel free to contact me at..."
     ],
     email: "Mattleung27@gmail.com"
@@ -698,7 +699,7 @@ const ytBox = (id, title, small, poster) => `<div class="video" data-yt="${esc(i
 const reelCard = (r, i) => `<section class="reel-col" id="reel-${i + 1}">
     <h2>${esc(r.title)}</h2>${ytBox(r.youtube, r.title)}
     <div class="breakdown"><h3>BREAKDOWN</h3><ol>${r.breakdown.map(b =>
-      `<li><b>${esc(b.name)}:</b> ${esc(b.text)}${b.credit ? ` <i>${esc(b.credit)}</i>` : ""}</li>`).join("")}</ol></div>
+      `<li><b>${esc(b.name)}:</b> ${esc(b.text)}${b.link ? ` <a href="${esc(b.link.url)}">${esc(b.link.label)}</a>` : ""}${b.credit ? ` <i>${esc(b.credit)}</i>` : ""}</li>`).join("")}</ol></div>
   </section>`;
 function reelsPage() {
   const r = SITE.reels;
