@@ -117,25 +117,6 @@
 
 
 
-  /* Press */
-  .press { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 5.5rem); align-items: center; max-width: 1500px; margin: 0 auto; }
-  .slides { container-type: inline-size; position: relative; aspect-ratio: 1003 / 557; overflow: hidden; background: #000; }
-  .slide { position: absolute; inset: 0; background: #000 center / cover no-repeat; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
-  .slide.on { opacity: 1; visibility: visible; }
-  .slide .over { background: rgba(20,20,20,.38); text-align: center; padding: 4cqw 2cqw; width: 78%; }
-  .slide .yr { font-size: 3.6cqw; }
-  .slide .name { font-size: 8.4cqw; line-height: 1.05; white-space: nowrap; font-weight: 500; letter-spacing: .01em; margin: .3rem 0 1rem; }
-  .slide .pill-btn { font-size: max(.85rem, 2.4cqw); padding: 1.3cqw 4.5cqw; }
-  .pill-btn { display: inline-block; background: var(--cream); color: #111; border-radius: 999px; padding: .75rem 2.2rem; font-weight: 600; font-size: clamp(.9rem, 1.1vw, 1.15rem); border: 1px solid #111; }
-  .pill-btn:hover { background: #fff; }
-  .arrow { all: unset; cursor: pointer; position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; z-index: 2; }
-  .arrow:hover { background: rgba(0,0,0,.8); }
-  .arrow:focus-visible { outline: 2px solid var(--cream); }
-  .arrow.prev { left: 1.2rem; } .arrow.next { right: 1.2rem; }
-  .arrow img { width: 20px; height: 20px; }
-  .press-text p { font-size: clamp(1.2rem, 1.75vw, 2.2rem); font-weight: 500; line-height: 1.25; }
-  .press-more { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 3.5rem; margin-top: 2.6rem; }
-  .press-more p { margin: 0; }
   .box-btn { background: #fff; color: #111; padding: .95rem 2.3rem; font-size: 1.05rem; display: inline-flex; gap: .55rem; align-items: center; }
   .box-btn:hover { background: var(--cream); }
   .box-btn img { width: 18px; height: 18px; }
@@ -180,7 +161,7 @@
     .brand, nav { justify-self: center; padding-top: 0; }
     .brand { order: -1; }
     nav { gap: 1.4rem; flex-wrap: wrap; justify-content: center; }
-    .about, .press, .cs-row, .reels { grid-template-columns: 1fr; }
+    .about, .cs-row, .reels { grid-template-columns: 1fr; }
     .reels { width: 100%; margin: 2rem 0 0; transform: none; }
     .reel-col { padding: 2.5rem 0; }
     .reel-col + .reel-col { border-left: 0; border-top: 4px solid var(--cream); }
@@ -209,7 +190,7 @@
     --band: #00467f; --ink: #29d9ff; --accent: #29d9ff; --bar: #16232e;
   }
   body[data-page="about"] { --band: #ff3937; --ink: #1b1b1b; --accent: #ff3937; --bar: #2f1c1c; }
-  body[data-page="press"], body[data-page="lg-wonderbox"] { --band: #ff8200; --ink: #1b1b1b; --accent: #ff8200; --bar: #33240f; }
+  body[data-page="work"], body[data-page="low-taper-fade"], body[data-page="lg-wonderbox"] { --band: #ff8200; --ink: #1b1b1b; --accent: #ff8200; --bar: #33240f; }
   body { overflow-x: clip; }
   a:focus-visible { outline-color: var(--accent); }
 
@@ -257,15 +238,12 @@
   .reel-col p { font-weight: 400; }
 
   /* Buttons, press, about */
-  .pill-btn, .box-btn {
+  .box-btn {
     background: transparent; border: 2px solid var(--accent); color: var(--accent); border-radius: 5px;
     font-family: var(--display); font-weight: 400; text-transform: uppercase;
   }
-  .pill-btn:hover, .box-btn:hover { background: var(--accent); color: var(--dark); }
-  .slides, .about img, .cs-row img, .cs-one img, .cs-row .video { border-radius: 8px; }
-  .slide .name { font-family: var(--display); font-weight: 400; font-size: 6.4cqw; }
-  .arrow { border-radius: 5px; }
-  .arrow:hover { background: var(--accent); }
+  .box-btn:hover { background: var(--accent); color: var(--dark); }
+  .about img, .cs-row img, .cs-one img, .cs-row .video { border-radius: 8px; }
   .about img { clip-path: polygon(48px 0, 100% 0, 100% 100%, 0 100%, 0 48px); }
   .about .prose p { font-weight: 500; }
   .about .prose a { color: var(--accent); }
@@ -301,6 +279,43 @@
     .email { padding-left: .9rem; padding-right: .9rem; }
   }
 
+  /* Demo reels: animation reel large with its breakdown beside it, the other two below */
+  .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel-col:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); padding: 0; }
+  .reel-col:first-child h2 { grid-column: 1 / -1; }
+  .reel-col:first-child .breakdown { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+  .reel-col .breakdown, .reel-col:last-child .breakdown { padding-top: 1.6rem; font-size: clamp(.95rem, 1.05vw, 1.15rem); line-height: 1.5; }
+  .reel-col .breakdown h3 { padding: 0; margin: 0 0 .8rem; }
+  .breakdown ol { padding-left: 1.4em; }
+  .breakdown li + li { margin-top: .75em; }
+  .breakdown i { display: block; color: var(--muted); font-size: .9em; }
+  .highlights { grid-column: 1 / -1; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.5rem; padding: .6rem 1rem; }
+  .highlights li { font-weight: 700; color: var(--accent); font-size: clamp(1rem, 1.25vw, 1.35rem); }
+
+  /* Work page cards */
+  .work { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem; max-width: 1640px; margin: 2rem auto 0; }
+  .card { grid-column: span 2; position: relative; display: flex; align-items: flex-end; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: var(--card); }
+  .card:nth-child(-n+2) { grid-column: span 3; }
+  .card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .card:hover > img { transform: scale(1.04); }
+  .card .label { position: relative; width: 100%; padding: 1.1rem 1.3rem; }
+  .card.pic .label { background: rgba(20,20,20,.86); }
+  .card .label b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(1.05rem, 1.7vw, 1.8rem); line-height: 1.15; }
+  .card .label > span { display: block; margin-top: .3rem; color: #e0e0e0; }
+  .card:hover .label b, .card:focus-visible .label b { color: var(--accent); }
+  .card .award { position: absolute; z-index: 1; top: 0; left: 0; background: var(--accent); color: var(--dark); font-weight: 700; padding: .5rem 1rem; border-radius: 0 0 8px 0; }
+  .cs-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 0 auto clamp(2.5rem, 4vw, 4rem); }
+  .cs-row + .cs-links { margin-top: clamp(2rem, 3vw, 3rem); }
+  body[data-page="low-taper-fade"] .cs-row { max-width: 1050px; }
+
+  @media (max-width: 1000px) {
+    .reels, .reel-col:first-child { grid-template-columns: minmax(0, 1fr); }
+    .highlights { flex-direction: column; align-items: center; text-align: center; }
+    .work { grid-template-columns: minmax(0, 1fr); }
+    .card, .card:nth-child(-n+2) { grid-column: auto; }
+    .card:not(.pic) { aspect-ratio: auto; min-height: 8rem; }
+  }
+
   /* Titles: words drop in from the top */
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
   .w > span { display: inline-block; transform: translateY(-115%); }
@@ -320,14 +335,14 @@
 <body>
 
 <header>
-  <a class="brand" href="#reels"><b>MATTHEW LEUNG</b><span class="role" aria-label="Animator, Rigger, Character Modeler">ANIMATOR, RIGGER, CHARACTER MODELER</span></a>
+  <a class="brand" href="#reels"><b>MATTHEW LEUNG</b><span class="role" aria-label="3D Animator, Rigger, Modeler">3D ANIMATOR, RIGGER, MODELER</span></a>
   <div class="contact">
     <div class="socials" data-socials></div>
     <a class="email" href="mailto:mattleung27@gmail.com">MATTLEUNG27@GMAIL.COM</a>
   </div>
   <nav aria-label="Main">
     <a href="#reels" data-route="reels">DEMO REELS</a>
-    <a href="#press" data-route="press lg-wonderbox">PRESS</a>
+    <a href="#work" data-route="work low-taper-fade lg-wonderbox">WORK</a>
     <a href="https://drive.google.com/file/d/1ztSku5uVoZhWsuDYdQjVYraAzYd8j8Fa/view?usp=sharing" target="_blank" rel="noopener">RESUME</a>
     <a href="#about" data-route="about">ABOUT</a>
   </nav>
@@ -347,43 +362,56 @@
 const SITE = {
   reels: {
     title: "DEMO REELS",
-    // shown top to bottom, in this order
-    // shown left to right, in this order. Each breakdown line is one numbered paragraph.
+    // The line under the first reel
+    highlights: [ "1st Place, 11 Second Club (March 2026)", "Winner, LG Wonderbox Showcase 2025", "Pokémon Worlds 2026, Jabimation intern" ],
+    // The first reel is shown large, the others side by side below it.
+    // Each breakdown line: name, what you did, and (optional) credit for other people's work.
     list: [
       { title: "ANIMATION REEL", youtube: "SJAYAVAVy8s", breakdown: [
-        "Pokémon Worlds 2026 - I worked on this during my time at Jabimation 2026 as an intern! The bulk of the work I was assigned was to make different cycles for a library of Pokémon such as walk, run, roar, idle, etc, which was then used to populate the scenes. Other than animation cycles, I was also given the opportunity to animate some shots like Ditto giving the hexagonal nut to Meltang, the Spheal's bouncing on the skate ramp, and Kirlia missing her bus!",
-        "Hoodwink Game Animation - An animation for a ranged attack for how I think this character would shoot its crossbow in a game. Really had fun playing around with the overlap of all of the body parts and making sure everything flowed smoothly.",
-        "TMNT Animation - Pizza chase, I animated the turtles fighting over the last slice of pizza. Really wanted to tell a story in this piece while keeping everything moving and in action. Was a tough challenge trying to come up with the path of the shot but I found that animating to the environment made it much easier to plan and layout.",
-        "11 Second Club - I submitted this animation for the competition in March 2026, and it won first place! For this audio, I wanted it to take a more humorous approach, in which the bald client ends up loving the barber's solution for a haircut, which is a marker! After years of bad haircuts, this animation resonated with my soul."
+        { name: "Pokémon Worlds 2026", text: "Animated a library of Pokémon cycles (walk, run, idle, roar) used to populate scenes, plus the shots of Ditto and Meltan, the Spheals on the skate ramp, and Kirlia missing her bus.", credit: "Made at Jabimation as an intern" },
+        { name: "Hoodwink", text: "Ranged attack animation for a game, focused on overlap and flow.", credit: "Rig: Mario Musov. Character © Valve" },
+        { name: "TMNT Pizza Chase", text: "Character animation and shot layout.", credit: "Turtle rigs: Kiel Figgins" },
+        { name: "11 Second Club, 1st Place", text: "Character acting to supplied audio.", credit: "M-Rigs: Ramon Arango" }
       ] },
       { title: "RIGGING REEL", youtube: "h0YGsIgg2Uw", breakdown: [
-        "The first character was a commission for a concept artist. He was going for a very 2D character kind of look, and we developed the character design a long way from its original design. I worked with him over the course of 9 months in order to deliver this final model, tweaking the design with each iteration. The final rig is built in Blender using \"Rigify\" and the toon shader is reactive to colored lights so she can be lit in different types of lighting.",
-        "The next duo are also commissions for an artist. Similar to the first, we developed the look of the characters in 3D. The final rig was built using Hive's auto-rigging tool, Zoo Tools.",
-        "This bridge was created using an auto-rigging tool that I vibe coded using Claude, which is made to make rigging more efficient and is 100% modular. I built it to rig characters, but as you can see, it also works for props like this bridge! It works like a mix of Advanced Skeleton and Zoo Tools. You can bring in joints and assign them \"tags\", by which they inherit attributes like IK/FK, bendy/twist, no mirror, etc. I can show a demo on request!",
-        "I rigged this girl and her dogs using Advanced Skeleton! I made this project for fun and I was going for a Marvel Rivals cinematic type of animation!"
+        { name: "Stylized 2D-look character", text: "9-month commission. 3D design development, model and rig. Blender, Rigify, light-reactive toon shader." },
+        { name: "Character duo", text: "Commission. 3D look development and rigs. Zoo Tools (Hive)." },
+        { name: "Bridge", text: "Rigged with my own modular auto-rigging tool, built with AI assistance. Supports IK/FK, bendy and twist joints. Demo on request." },
+        { name: "Girl and dogs", text: "Rigged with Advanced Skeleton." }
       ] },
       { title: "CHAR ART REEL", youtube: "mXlPXIQMGVQ", breakdown: [
-        "Ben 10 - This was a project I worked with a friend on! He's a FX artist. He created paths for the flames, added lightning, and other particle effects. I'm responsible for everything else. I simulated the clothes using Marvelous Designer and the hair is driven by curves which are animated to simulate wind.",
-        "TMNT - This project was super fun to make at the time! I sculpted one very rough turtle mesh, which I then roughly rigged and posed four times for each turtle. Then after posing, I refined the mesh by additional sculpting to match the reference. Using flat colors and Blender's grease pencil, I was able to achieve a very 2D look.",
-        "Finn and Jake - All of the \"texturing\" in this project was actually done by lights and a shader that is reactive to light. The textures are actually only base colors. I had over 80 lights in this scene to \"paint\" the model and give it that water color look.",
-        "Invincible - I'm a huge fan of the show and wanted to recreate Mark in 3D!",
-        "Black Pearl - Saw this badass concept art on Pinterest and immediately wanted to recreate it in 3D. All of the mechanical parts were the bane of my existence and were so annoying to model, but... worth it...",
-        "Dead Space-inspired creature - Was feeling gory on one Sunday afternoon, so I created this monstrosity.",
-        "Bing Lee - Super cool stylized character that really caught my eye. Very satisfying to see him come to life!",
-        "Dispatch - Fan animation and tried to recreate the original style as closely as possible..."
+        { name: "Ben 10", text: "Everything except FX. Marvelous Designer cloth, curve-driven hair.", credit: "FX: Alec Fiden" },
+        { name: "TMNT", text: "Sculpting, posing and 2D-style look. Blender Grease Pencil." },
+        { name: "Finn and Jake", text: "Watercolor look painted with 80+ lights and a light-reactive shader." },
+        { name: "Invincible", text: "Modeling, texturing and lighting." },
+        { name: "Black Pearl", text: "Modeling, texturing and lighting.", credit: "Concept: Hou China" },
+        { name: "Dead Space-inspired creature", text: "Modeling, texturing and lighting." },
+        { name: "Bing Lee", text: "Modeling, texturing and lighting.", credit: "Concept: Jin Yi" },
+        { name: "Dispatch", text: "Fan animation matching the original style." }
       ] }
     ]
   },
-  press: {
-    title: "PRESS",
-    year: "2025",
-    name: "LG WONDERBOX",
-    text: "In 2025, my 3D Animation, \"LG X Sea Otter\", won the LG Wonderbox Showcase and was displayed on a major Times Square billboard, right at the center of New York.",
-    slides: [
-      { image: "https://i.ytimg.com/vi/E02S9LM-AoE/maxresdefault.jpg", button: "Read Article",
-        url: "https://www.nwf.org/Home/Latest-News/Press-Releases/2025/7-23-2025-3D-Digital-Art-Contest-Winners-Showcase" },
-      { image: "https://i.ytimg.com/vi/fNtPjA2yJGU/maxresdefault.jpg", button: "Watch Video",
-        url: "https://www.youtube.com/watch?v=fNtPjA2yJGU" }
+  work: {
+    title: "WORK",
+    // Cards on the Work page, in this order. The first two are large.
+    //   image: optional picture (leave it out for a plain color card) | award: optional badge | link: where the card goes
+    list: [
+      { title: "LOW TAPER FADE", text: "Character acting, 11 Second Club", award: "1st Place", link: "#low-taper-fade", image: "https://i.ytimg.com/vi/BK4c9aHkGNk/maxresdefault.jpg" },
+      { title: "LG X SEA OTTER", text: "Anamorphic Times Square billboard", award: "LG Wonderbox Winner", link: "#lg-wonderbox", image: "images/times-square-billboard.jpg" },
+      { title: "POKÉMON WORLDS 2026", text: "Creature animation, Jabimation", link: "#reels" },
+      { title: "TMNT PIZZA CHASE", text: "Character animation", link: "#reels" },
+      { title: "CHARACTER ART", text: "Modeling, texturing, lighting", link: "#reels/3" }
+    ]
+  },
+  "low-taper-fade": {
+    title: "LOW TAPER FADE",
+    blocks: [
+      { text: [
+        "1st place, 11 Second Club, March 2026. Rated 9.24 and ranked first of 106 entries.",
+        "I wanted a humorous take on the audio, where the bald client ends up loving the barber's solution for a haircut: a marker! After years of bad haircuts, this animation resonated with my soul." ] },
+      { row: [ { youtube: "BK4c9aHkGNk", title: "11 Second Club winner's critique", below: "Winner's critique by series director Don Kim" } ] },
+      { links: [ { label: "See the winning entry", url: "https://11secondclub.com/competitions/march26/entry/5o8UVR/" } ] },
+      { text: [ "Role: Character animation. Time: 3 weeks. Characters: M-Rigs by Ramon Arango." ], light: true }
     ]
   },
   "lg-wonderbox": {
@@ -391,12 +419,15 @@ const SITE = {
     // The page is built top to bottom from these blocks:
     //   text: paragraphs | row: side-by-side items | one: single wide image | heading: big title
     //   items can be { img } or { youtube, title, above, below } (above/below = captions)
+    //   links: buttons, each with a label and url
     blocks: [
       { row: [ { youtube: "E02S9LM-AoE", title: "LG X Sea Otter on Billboard", above: "(Final Product)" },
                { img: "images/lg-wonderbox-prize-check.jpg", alt: "Matt Leung holding the LG Wonderbox prize check" } ] },
       { text: [
         "In 2025, my 3D Animation, \"LG X Sea Otter\", won the LG Wonderbox Showcase and was displayed on a major Times Square billboard, right at the center of New York.",
         "I was awarded $25,000 by LG Electronics and my anamorphic video was featured on one of the central billboards of Times Square. I was also extremely blessed to have been invited to feature on NBC's Access Daily television broadcast, where Mario Lopez and Kit Hoover made the reveal." ] },
+      { links: [ { label: "Read Article", url: "https://www.nwf.org/Home/Latest-News/Press-Releases/2025/7-23-2025-3D-Digital-Art-Contest-Winners-Showcase" },
+                 { label: "Watch Video", url: "https://www.youtube.com/watch?v=fNtPjA2yJGU" } ] },
       { row: [ { img: "images/times-square-billboard.jpg", alt: "Sea otter animation on the Times Square billboard" },
                { img: "images/times-square-billboard-dusk.jpg", alt: "The billboard in Times Square at dusk" } ] },
       { heading: "PROCESS" },
@@ -447,55 +478,38 @@ const ytBox = (id, title) => `<div class="video" data-yt="${esc(id)}" data-title
   <button type="button" aria-label="Play ${esc(title)}"
     style="background-image:url('https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg'), url('https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg')"></button></div>`;
 
-const paras = list => list.map((t, i) => `<p>${i + 1}. ${esc(t)}</p>`).join("");
-function reelsPage() {
-  return `<h1 class="sr-only">${esc(SITE.reels.title)}</h1><div class="reels">${SITE.reels.list.map(r => `<section class="reel-col">
+const reelCard = (r, i) => `<section class="reel-col" id="reel-${i + 1}">
     <h2>${esc(r.title)}</h2>${ytBox(r.youtube, r.title)}
-    ${r.breakdown && r.breakdown.length ? `<h3>BREAKDOWN</h3><div class="breakdown">${paras(r.breakdown)}</div>` : ""}
-  </section>`).join("")}</div>`;
+    <div class="breakdown"><h3>BREAKDOWN</h3><ol>${r.breakdown.map(b =>
+      `<li><b>${esc(b.name)}:</b> ${esc(b.text)}${b.credit ? ` <i>${esc(b.credit)}</i>` : ""}</li>`).join("")}</ol></div>
+  </section>`;
+function reelsPage() {
+  const r = SITE.reels;
+  return `<h1 class="sr-only">${esc(r.title)}</h1><div class="reels">${reelCard(r.list[0], 0)}
+    <ul class="highlights">${r.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
+    ${r.list.slice(1).map((x, i) => reelCard(x, i + 1)).join("")}</div>`;
 }
 
-
-function pressPage() {
-  const p = SITE.press;
-  const slides = p.slides.map((s, i) => `<div class="slide${i ? "" : " on"}" style="background-image:url('${esc(s.image)}')">
-      <div class="over"><div class="yr">${esc(p.year)}</div><div class="name">${esc(p.name)}</div>
-      <a class="pill-btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.button)}</a></div></div>`).join("");
-  return `<h1>${p.title}</h1>
-    <div class="press">
-      <div class="slides" data-slides>${slides}
-        <button class="arrow prev" type="button" aria-label="Previous"><img src="images/arrow-left.svg" alt=""></button>
-        <button class="arrow next" type="button" aria-label="Next"><img src="images/arrow-right.svg" alt=""></button>
-      </div>
-      <div class="press-text">
-        <p>${esc(p.text)}</p>
-        <div class="press-more"><p>Read more about my process here!</p>
-          <a class="box-btn" href="#lg-wonderbox">Read More <img src="images/arrow-link.svg" alt=""></a></div>
-      </div>
-    </div>`;
+function workPage() {
+  const w = SITE.work;
+  return `<h1>${w.title}</h1><div class="work">${w.list.map(c =>
+    `<a class="card${c.image ? " pic" : ""}" href="${esc(c.link)}">${c.image ? `<img src="${esc(c.image)}" alt="">` : ""}${c.award ? `<span class="award">${esc(c.award)}</span>` : ""}
+      <span class="label"><b>${esc(c.title)}</b><span>${esc(c.text)}</span></span></a>`).join("")}</div>`;
 }
 
-function wonderboxPage() {
-  const w = SITE["lg-wonderbox"];
+function projectPage(key) {
+  const w = SITE[key];
   const item = it => it.youtube
     ? `<figure>${it.above ? `<figcaption>${esc(it.above)}</figcaption>` : ""}${ytBox(it.youtube, it.title)}${it.below ? `<div class="under">${esc(it.below)}</div>` : ""}</figure>`
     : `<img src="${it.img}" alt="${esc(it.alt || "")}" loading="lazy">`;
   const block = b =>
     b.heading ? `<h1 style="margin-top:clamp(4rem,8vw,8rem)">${esc(b.heading)}</h1>` :
     b.text    ? `<div class="cs-text${b.light ? " light" : ""}${b.center ? " center" : ""}">${b.text.map(p => `<p>${esc(p)}</p>`).join("")}</div>` :
+    b.links   ? `<div class="cs-links">${b.links.map(l => `<a class="box-btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <img src="images/arrow-link.svg" alt=""></a>`).join("")}</div>` :
     b.one     ? `<div class="cs-one ${b.cls || ""}"><img src="${b.one}" alt="${esc(b.alt || "")}" loading="lazy"></div>` :
     b.row     ? `<div class="cs-row${b.row.some(i => i.above) ? " end" : ""}" style="--n:${b.row.length}">${b.row.map(item).join("")}</div>` : "";
-  return `<h1>${w.title}</h1>${w.blocks.map(block).join("")}<a class="back" href="#press">← BACK TO PRESS</a>`;
+  return `<h1>${w.title}</h1>${w.blocks.map(block).join("")}<a class="back" href="#work">← BACK TO WORK</a>`;
 }
-
-view.addEventListener("click", e => {
-  const arrow = e.target.closest(".arrow");
-  if (!arrow) return;
-  const all = [...arrow.parentElement.querySelectorAll(".slide")];
-  const i = all.findIndex(s => s.classList.contains("on"));
-  all[i].classList.remove("on");
-  all[(i + (arrow.classList.contains("next") ? 1 : all.length - 1)) % all.length].classList.add("on");
-});
 
 /* Click-to-play: swaps the thumbnail for the YouTube player, right on the page.
    Note: YouTube only plays embeds on a real website (e.g. mrwingly.com), not on a file opened from your computer. */
@@ -517,10 +531,12 @@ function aboutPage() {
     </div>`;
 }
 
-const routes = { reels: reelsPage, press: pressPage, "lg-wonderbox": wonderboxPage, about: aboutPage };
+const routes = { reels: reelsPage, work: workPage,
+  "low-taper-fade": () => projectPage("low-taper-fade"), "lg-wonderbox": () => projectPage("lg-wonderbox"), about: aboutPage };
 
 function render() {
-  const key = (location.hash || "#reels").slice(1);
+  let [key, part] = (location.hash || "#reels").slice(1).split("/");
+  if (key === "press") key = "work";   // old links to the Press page still work
   const route = routes[key] ? key : "reels";
   document.body.dataset.page = route;
   view.innerHTML = routes[route]();
@@ -529,32 +545,9 @@ function render() {
     a.dataset.route.split(" ").includes(route) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
   window.scrollTo(0, 0);
-  if (route === "reels") { fitReels(); document.fonts && document.fonts.ready.then(fitReels); }
+  // "#reels/3" jumps to the third reel
+  if (route === "reels" && part) document.getElementById("reel-" + part)?.scrollIntoView({ behavior: "instant" });
 }
-/* Desktop: size the Animation and Rigging breakdown text so the columns end at about the same height
-   as the Char Art column (within a size limit). Phones (stacked columns) keep the normal size. */
-function fitReels() {
-  const cols = [...view.querySelectorAll(".reel-col .breakdown")];
-  if (cols.length < 2) return;
-  const target = cols[cols.length - 1];
-  cols.slice(0, -1).forEach(b => b.style.fontSize = "");
-  if (matchMedia("(max-width: 1000px)").matches) return;
-  const goal = target.getBoundingClientRect().height;
-  cols.slice(0, -1).forEach(b => {
-    // never more than 25% bigger than the Char Art text, so a short column doesn't get giant type
-    let lo = 12, hi = parseFloat(getComputedStyle(target).fontSize) * 1.25;
-    b.style.fontSize = hi + "px";
-    if (b.getBoundingClientRect().height <= goal) return;
-    for (let i = 0; i < 14; i++) {
-      const mid = (lo + hi) / 2;
-      b.style.fontSize = mid + "px";
-      b.getBoundingClientRect().height > goal ? hi = mid : lo = mid;
-    }
-    b.style.fontSize = lo + "px";
-  });
-}
-let fitTimer;
-window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitReels, 100); });
 window.addEventListener("hashchange", render);
 
 /* Job title: every letter spins like a slot machine, then locks in from left to right.
