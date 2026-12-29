@@ -588,7 +588,7 @@ function workPage() {
 function projectPage(key) {
   const w = SITE[key];
   const item = it => it.video
-    ? `<figure><video class="clip" controls playsinline preload="none" src="${esc(it.video)}" poster="${esc(it.poster)}" aria-label="${esc(it.title)}"></video></figure>`
+    ? `<figure><video class="clip" controls playsinline preload="metadata" src="${esc(it.video)}" poster="${esc(it.poster)}" aria-label="${esc(it.title)}"></video></figure>`
     : it.youtube
     ? `<figure>${it.above ? `<figcaption>${esc(it.above)}</figcaption>` : ""}${ytBox(it.youtube, it.title, it.smallThumb)}${it.below ? `<div class="under">${esc(it.below)}</div>` : ""}</figure>`
     : it.below
