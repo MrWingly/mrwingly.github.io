@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,500&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #141414;
@@ -307,18 +307,18 @@
   .collage { position: relative; max-width: 1200px; aspect-ratio: 1200 / 680; margin: clamp(1.5rem, 3vw, 3rem) auto 0; }
   .snap { position: absolute; margin: 0; }
   .snap > img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
-  .snap figcaption { position: absolute; white-space: nowrap; font: 400 clamp(1.2rem, 2.05cqw, 2rem)/1 "Gochi Hand", "Comic Sans MS", cursive; color: #fff; }
+  .snap figcaption { position: absolute; white-space: nowrap; font: 400 clamp(1rem, 1.5cqw, 1.4rem)/1.1 var(--display); color: #fff; }
   .snap figcaption img { position: absolute; width: 58px; }
-  .snap.me { left: 31.5%; top: 8%; width: 38%; z-index: 2; }
+  .snap.me { left: 37.5%; top: 8%; width: 36%; z-index: 2; }
   .snap.climb { left: 1%; top: 1%; width: 22.5%; rotate: -5deg; }
-  .snap.pets { left: 17%; top: 50%; width: 22%; rotate: 4deg; z-index: 3; }
-  .snap.bike { left: 71.5%; top: 24%; width: 25%; rotate: 4deg; z-index: 1; }
-  .me figcaption { left: 86%; top: -11%; } .me figcaption img { left: -70px; top: 4px; }
+  .snap.pets { left: 15.5%; top: 50%; width: 20.5%; rotate: 4deg; z-index: 3; }
+  .snap.bike { left: 76%; top: 24%; width: 23%; rotate: 4deg; z-index: 1; }
+  .me figcaption { left: 58%; top: -10%; } .me figcaption img { left: -70px; top: 4px; }
   .climb figcaption { left: 106%; top: 6%; rotate: 5deg; } .climb figcaption img { left: 0; top: 36px; }
   .pets figcaption { right: 106%; top: 26%; rotate: -4deg; width: 68%; text-align: right; }
   .snap small { display: block; margin-top: .6rem; white-space: normal; font: 400 clamp(.75rem, 1.05cqw, .9rem)/1.4 "Noto Sans", sans-serif; color: #cfcfcf; }
   .pets figcaption img { right: 0; top: -52px; transform: scale(-1, 1) rotate(-30deg); }
-  .bike figcaption { left: 42%; top: -19%; rotate: -4deg; } .bike figcaption img { left: -66px; top: 14px; transform: rotate(-20deg); }
+  .bike figcaption { left: 40%; top: -17%; rotate: -4deg; } .bike figcaption img { left: -66px; top: 14px; transform: rotate(-20deg); }
   .about-text { max-width: 1040px; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; font-size: clamp(1.05rem, 1.3vw, 1.35rem); font-weight: 500; line-height: 1.5; }
   .about-text > p + p { margin-top: 1.2rem; }
   .about-text a { color: var(--accent); }
@@ -392,6 +392,53 @@
   .role .slot b { font: inherit; visibility: hidden; }
   .role .slot i { font-style: normal; position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
   .role .slot.spin i { color: #fff; }
+
+  /* ---------- Phones and tablets ---------- */
+  @media (max-width: 1000px) {
+    /* Top bar: name on the left, icons on the right, menu underneath (the email is in the footer) */
+    header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .9rem 1rem; padding: .9rem 1.1rem; align-items: center; text-align: left; }
+    header .brand { justify-self: start; align-items: flex-start; text-align: left; }
+    header .contact { justify-self: end; }
+    header .email { display: none; }
+    header .brand > :first-child { white-space: nowrap; font-size: clamp(1rem, 4.9vw, 1.6rem); }
+    header .socials { gap: .6rem; }
+    header .socials a { width: 40px; height: 40px; }
+    header .socials img { width: 21px; height: 21px; }
+    header nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; flex-wrap: nowrap; max-width: 520px; width: 100%; margin: 0 auto; }
+
+    /* Work cards: two per row, title under the picture */
+    .work { --gap: 1rem; }
+    .card, .featured .card { flex-basis: 100%; }
+    .work:not(.featured) .card { flex-basis: calc((100% - var(--gap)) / 2); }
+    .work .card { aspect-ratio: auto; flex-direction: column; align-items: stretch; min-height: 0; background: #111; }
+    .work .card > img { position: static; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .work .card.fit > img { object-fit: contain; }
+    .work .card .label, .work .card.pic .label { background: none; flex: 1; }
+    .work.featured + .work { margin-top: 2.2rem; }
+  }
+  @media (max-width: 600px) {
+    main > h1:not(.sr-only) { font-size: clamp(1.45rem, 7.4vw, 2rem); padding: 1.1rem 1.2rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 23px) 100%, 0 100%); }
+    main > h1.plain:not(.sr-only) { clip-path: none; padding: 0; }
+    .work { --gap: .75rem; }
+    .work .card .label { padding: .7rem .8rem .8rem; }
+    .work .card .label > span { font-size: .8rem; line-height: 1.35; }
+    .work:not(.featured) .label b { font-size: .82rem; }
+    .work.featured .label b { font-size: 1.05rem; }
+    .card .award { font-size: .78rem; padding: .35rem .7rem; }
+    .box-btn { font-size: .85rem; padding: .8rem 1.1rem; }
+    .cs-links { gap: .7rem; margin-bottom: 1.6rem; }
+    .reel-col h2 { padding-top: .9rem; padding-bottom: .9rem; }
+    .reel-col .breakdown, .reel-col:last-child .breakdown { padding: 1.1rem 1.1rem 1.4rem; }
+    /* About photos: big one, then two side by side, then Gooby and Miso with their note beside them */
+    .collage { gap: 1.2rem .8rem; }
+    .snap > img { border-radius: 14px; }
+    .snap.bike { grid-column: auto; width: auto; justify-self: stretch; }
+    .snap.bike > img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .snap.pets { grid-column: 1 / -1; order: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center; }
+    .snap figcaption { font-size: 1rem; }
+    .snap.pets figcaption { text-align: left; margin: 0; }
+    .snap small { font-size: .85rem; }
+  }
 </style>
 </head>
 <body>
@@ -687,17 +734,15 @@ const SITE = {
     paragraphs: [
       "Hello, I'm Matt! I'm a 3D animator who loves creative storytelling and creating pieces that leave people inspired. I'm located in New York, and am in the class of 2027 at SVA for 3D Animation & VFX.",
       "I specialize in everything characters—so modeling, rigging, and especially animating! But honestly, I just like making cool stuff and having fun. Seeing other great artists always motivates me to work harder!",
-      "My hobbies when I'm not animating are fitness, sports, motorcycling, and trying new things."
+      "My hobbies when I'm not animating are 🏋️‍♀️ fitness, 🏐 sports, 🏍️ motorcycling, and 🌟 trying new things."
     ],
     // The photo collage. The first one is the big one. label = the handwritten words next to it, note = optional small text under the label
     photos: [
-      { name: "me", img: "images/about.jpg", label: "me!", alt: "Matt Leung outside with his dog" },
-      { name: "climb", img: "images/about-climbing.jpg", label: "climbing", alt: "Matt bouldering at an indoor climbing gym" },
-      { name: "pets", img: "images/about-gooby-and-miso.jpg", label: "Gooby & Miso", note: "Meet my dog Gooby and cat Miso. Gooby passed away, he was like my little brother, and I still miss him.", alt: "Gooby the dog in a party hat and Miso the cat, looking at a birthday steak with two candles" },
-      { name: "bike", img: "images/about-motorcycle.jpg", label: "my bike", alt: "Matt winking in a motorcycle helmet next to his motorcycle" }
-    ],
-    contact: "Feel free to contact me at...",
-    email: "Mattleung27@gmail.com"
+      { name: "me", img: "images/about.jpg", label: "Me & Gooby", alt: "Matt Leung outside with his dog" },
+      { name: "climb", img: "images/about-climbing.jpg", label: "Climbing", alt: "Matt bouldering at an indoor climbing gym" },
+      { name: "pets", img: "images/about-gooby-and-miso.jpg", label: "Gooby & Miso", note: "Meet my dog Gooby and cat Miso. Gooby passed away recently. He was like my little brother, and I still miss him.", alt: "Gooby the dog in a party hat and Miso the cat, looking at a birthday steak with two candles" },
+      { name: "bike", img: "images/about-motorcycle.jpg", label: "My bike", alt: "Matt winking in a motorcycle helmet next to his motorcycle" }
+    ]
   }
 };
 
@@ -810,7 +855,6 @@ function aboutPage() {
       <figcaption>${esc(p.label)}<img src="images/arrow-hand.svg" alt="">${p.note ? `<small>${esc(p.note)}</small>` : ""}</figcaption></figure>`).join("")}</div>
     <div class="about-text">
       ${a.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}
-      <p>${esc(a.contact)} <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></p>
     </div>`;
 }
 
